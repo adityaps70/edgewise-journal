@@ -14,7 +14,7 @@
      "billing": "monthly",
      "ddType": "trailing",
      "ddNote": "End-of-day trailing",
-     "consistency": 50,
+     "consistency": 55,
      "minDays": 2,
      "activation": 149,
      "split": 90,
@@ -39,7 +39,7 @@
        "size": 150000,
        "target": 9000,
        "maxLoss": 4500,
-       "price": 149
+       "price": 199
       }
      ],
      "note": "No firm daily loss limit by default on TopstepX; you can add one at setup.",
@@ -110,7 +110,7 @@
       "consistency": 50,
       "min": 500,
       "payouts": 6,
-      "note": "5 qualifying days, 50% consistency, $500 minimum, 6 payouts per PA, balance above the Safety Net. Set the daily minimum for a qualifying day from Apex's table."
+      "note": "5 qualifying days, 50% consistency, $500 minimum, 6 payouts per PA, balance above the Safety Net. Set the daily minimum for a qualifying day from Apex's table. Apex 4.0 may have changed the 150K max loss, split, activation fees and per-payout caps: check on Apex's site."
      }
     },
     {
@@ -158,7 +158,7 @@
       "consistency": 50,
       "min": 500,
       "payouts": 6,
-      "note": "5 qualifying days, 50% consistency, $500 minimum, 6 payouts per PA, balance above the Safety Net."
+      "note": "5 qualifying days, 50% consistency, $500 minimum, 6 payouts per PA, balance above the Safety Net. Apex 4.0 may have changed the 150K max loss, split, activation fees and per-payout caps: check on Apex's site."
      }
     }
    ],
@@ -175,7 +175,7 @@
      "name": "Elite Challenge",
      "billing": "monthly",
      "ddType": "trailing",
-     "ddNote": "End-of-day trailing",
+     "ddNote": "End-of-day trailing, locks at start + $100",
      "consistency": null,
      "minDays": 1,
      "activation": 149,
@@ -215,16 +215,14 @@
       }
      ],
      "payout": {
-      "tradeDays": 5,
-      "winDays": 5,
-      "winMin": {
-       "25000": 200,
-       "50000": 250,
-       "100000": 300,
-       "150000": 350
-      },
-      "consistency": 40,
-      "note": "5 funded days with 5 winning days at the size minimum, 40% consistency."
+      "consistency": 25,
+      "note": "Payout once you reach the profit target (6% of start for the 1st, 5% for the 2nd, 4% after), 25% consistency, capped per payout. No minimum trading days.",
+      "max": {
+       "25000": 1500,
+       "50000": 2500,
+       "100000": 3000,
+       "150000": 3500
+      }
      }
     },
     {
@@ -246,28 +244,32 @@
        "size": 25000,
        "target": 1500,
        "maxLoss": 1000,
-       "price": 39
+       "price": 39,
+       "fundedDaily": 500
       },
       {
        "size": 50000,
        "target": 3000,
        "maxLoss": 2000,
-       "price": 39
+       "price": 39,
+       "fundedDaily": 1000
       },
       {
        "size": 100000,
        "target": 6000,
        "maxLoss": 3000,
-       "price": 39
+       "price": 39,
+       "fundedDaily": 1250
       },
       {
        "size": 150000,
        "target": 9000,
        "maxLoss": 4000,
-       "price": 39
+       "price": 39,
+       "fundedDaily": 1750
       }
      ],
-     "note": "No daily loss limit in the evaluation; a daily limit applies once funded. Set it on the account.",
+     "note": "No daily loss limit in the evaluation; funded daily limit is a soft pause. Activation fee $139/$189/$259/$359 by size, enter it on the account. The 150K funded max loss is $3,500 (evaluation $4,000).",
      "payout": {
       "tradeDays": 5,
       "winDays": 5,
@@ -278,7 +280,7 @@
        "150000": 350
       },
       "consistency": 40,
-      "note": "5 funded days with 5 winning days at the size minimum, 40% consistency."
+      "note": "5 winning days at the size minimum, 40% consistency. Check the buffer, minimum and per-payout cap on TopOne's site. The homepage shows a 4% target, the help centre 6%: check before buying."
      }
     },
     {
@@ -286,7 +288,7 @@
      "name": "Ignite Instant Funding",
      "billing": "one-time",
      "ddType": "trailing",
-     "ddNote": "Trailing with a fixed dollar buffer",
+     "ddNote": "End-of-day trailing, locks at start + $100",
      "consistency": null,
      "minDays": null,
      "activation": 0,
@@ -297,7 +299,8 @@
      "sizes": [
       {
        "size": 25000,
-       "maxLoss": 1000
+       "maxLoss": 1000,
+       "price": 218
       },
       {
        "size": 50000,
@@ -306,16 +309,25 @@
       },
       {
        "size": 100000,
-       "maxLoss": 4000
+       "maxLoss": 4000,
+       "price": 563
       },
       {
        "size": 150000,
-       "maxLoss": 6000
+       "maxLoss": 6000,
+       "price": 799
       }
      ],
-     "note": "Instant funding, no evaluation. Sources disagree on a soft daily limit and on prices for sizes other than 50K, so set those on the account after checking your dashboard.",
+     "note": "Instant funding, no evaluation. Check the soft daily limit and consistency on TopOne's site and set them on the account.",
      "payout": {
-      "note": "No minimum days. Check the payout terms for your size."
+      "min": 250,
+      "max": {
+       "25000": 500,
+       "50000": 1000,
+       "100000": 1500,
+       "150000": 2000
+      },
+      "note": "No minimum days, 5% profit per payout cycle, $250 minimum, capped per payout."
      }
     },
     {
@@ -323,7 +335,7 @@
      "name": "Instant Sim Funded",
      "billing": "one-time",
      "ddType": "trailing",
-     "ddNote": "End-of-day trailing; daily drawdown 2.5% of end-of-day balance",
+     "ddNote": "End-of-day trailing, locks at start + $100; fixed daily limit",
      "consistency": 20,
      "minDays": null,
      "activation": 0,
@@ -345,25 +357,24 @@
       },
       {
        "size": 100000,
-       "maxLoss": 3000,
+       "maxLoss": 4000,
        "daily": 2500
       },
       {
        "size": 150000,
-       "maxLoss": 4500,
-       "daily": 3750
+       "maxLoss": 5250,
+       "daily": 3000
       }
      ],
      "payout": {
-      "tradeDays": 5,
       "consistency": 20,
-      "buffer": {
-       "25000": 1500,
+      "max": {
+       "25000": 1000,
        "50000": 2000,
-       "100000": 3000,
-       "150000": 4500
+       "100000": 2500,
+       "150000": 3000
       },
-      "note": "5 funded days, 20% consistency, no payout from inside the buffer."
+      "note": "Instant Sim Funded 2.0 (bought from 27 Jul 2026): payout at the profit target (6%, 5%, then 4%), 20% consistency, capped per payout, no buffer. Prices for sizes other than 50K: enter what you paid."
      }
     },
     {
@@ -581,7 +592,8 @@
       "buffer": {
        "50000": 2100,
        "100000": 3100,
-       "150000": 4600
+       "150000": 4600,
+       "25000": 1100
       },
       "note": "Daily payouts once the buffer is cleared, $500 minimum, no consistency rule."
      }
@@ -624,7 +636,9 @@
       "calDays": 14,
       "min": 1000,
       "buffer": {
-       "50000": 2100
+       "50000": 2100,
+       "100000": 3100,
+       "150000": 4600
       },
       "note": "Every 14 days, $1,000 minimum, buffer before the first payout."
      }
@@ -644,8 +658,8 @@
      "billing": "one-time",
      "ddType": "trailing",
      "ddNote": "End-of-day trailing",
-     "consistency": 50,
-     "minDays": 2,
+     "consistency": 40,
+     "minDays": 3,
      "activation": 0,
      "split": 90,
      "stages": [
@@ -690,10 +704,13 @@
       "maxPct": 50,
       "max": {
        "25000": 1000,
+       "50000": 2000,
+       "100000": 2500,
        "150000": 3000
       },
       "note": "5 profitable days at the size minimum, net positive cycle, up to 50% of profit, $500 minimum, no buffer or consistency."
-     }
+     },
+     "note": "Evaluation consistency is 40% by default (50% is a paid add-on that allows passing in 2 days). Daily loss limit is optional at checkout."
     },
     {
      "id": "pro",
@@ -740,14 +757,15 @@
      ],
      "note": "Daily loss limit is soft: it locks you out until the next session.",
      "payout": {
-      "winDays": 5,
-      "winMin": {
-       "50000": 200,
-       "100000": 250,
-       "150000": 300
-      },
-      "consistency": 35,
-      "note": "5 days with the size minimum profit, 35% consistency per cycle, profit above the buffer balance."
+      "consistency": 40,
+      "note": "Profit above the buffer (max loss + $100), 40% consistency per cycle (35% for accounts bought before 28 Nov 2025), $500 minimum, and a minimum cycle profit of $250/$500/$750/$1,000 by size. Sources disagree on the per-payout caps: check them on Lucid's site.",
+      "min": 500,
+      "buffer": {
+       "25000": 1100,
+       "50000": 2100,
+       "100000": 3100,
+       "150000": 4600
+      }
      }
     }
    ],
@@ -842,7 +860,7 @@
        "target2": 500,
        "maxLoss": 1000,
        "daily": 500,
-       "price": 155
+       "price": 89
       },
       {
        "size": 25000,
@@ -888,8 +906,8 @@
      "id": "1step",
      "name": "1-Step Challenge",
      "billing": "one-time",
-     "ddType": "static",
-     "ddNote": "Static",
+     "ddType": "trailing",
+     "ddNote": "End-of-day trailing on balance, resets after each reward",
      "consistency": 50,
      "minDays": 0,
      "activation": 0,
@@ -904,7 +922,7 @@
        "target": 1000,
        "maxLoss": 1000,
        "daily": 300,
-       "price": 89
+       "price": 79
       },
       {
        "size": 25000,
@@ -936,7 +954,7 @@
       }
      ],
      "priceCurrency": "EUR",
-     "note": "Best Day Rule: no single day over 50% of profit.",
+     "note": "Best Day Rule: best day at most 50% of total closed profit (losing days count, for orders from 12 Oct 2026). Going over is not a breach. No fee refund.",
      "payout": {
       "calDays": 14,
       "note": "First reward 14 days after your first funded trade, then on demand."
