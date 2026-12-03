@@ -1,5 +1,5 @@
 {
- "verified": "2026-11",
+ "verified": "2026-12",
  "note": "Rules and prices change often. Always confirm on the firm's website; every value is editable per account.",
  "firms": [
   {
@@ -779,7 +779,7 @@
    "programs": [
     {
      "id": "test",
-     "name": "Test",
+     "name": "Classic",
      "billing": "monthly",
      "ddType": "trailing",
      "ddNote": "End-of-day trailing (intraday once PRO)",
@@ -795,7 +795,7 @@
       {
        "size": 25000,
        "target": 1500,
-       "maxLoss": 1500,
+       "maxLoss": 1000,
        "price": 150
       },
       {
@@ -805,16 +805,44 @@
        "price": 170
       },
       {
-       "size": 75000,
-       "target": 4500,
-       "maxLoss": 2500,
-       "price": 245
+       "size": 150000,
+       "target": 9000,
+       "maxLoss": 4500,
+       "price": 465
+      }
+     ],
+     "payout": {
+      "buffer": "maxLoss",
+      "note": "PRO: daily payouts of anything above the buffer (start + max drawdown), no cap, no funded consistency rule, 80% split (90% in PRO+)."
+     },
+     "note": "Plans changed for Tests bought from 23 Nov 2026: 25K, 50K and 150K only (75K and 100K discontinued). Older accounts keep their rules."
+    },
+    {
+     "id": "intraday",
+     "name": "Intraday",
+     "billing": "monthly",
+     "ddType": "trailing",
+     "ddNote": "Intraday trailing at every stage",
+     "consistency": 50,
+     "minDays": 3,
+     "activation": 130,
+     "split": 80,
+     "stages": [
+      "challenge",
+      "funded"
+     ],
+     "sizes": [
+      {
+       "size": 25000,
+       "target": 1500,
+       "maxLoss": 1000,
+       "price": 110
       },
       {
-       "size": 100000,
-       "target": 6000,
-       "maxLoss": 3000,
-       "price": 330
+       "size": 50000,
+       "target": 3000,
+       "maxLoss": 2000,
+       "price": 150
       },
       {
        "size": 150000,
@@ -823,9 +851,53 @@
        "price": 360
       }
      ],
+     "note": "Cheapest plan, launched 23 Nov 2026. No daily loss limit.",
      "payout": {
       "buffer": "maxLoss",
-      "note": "PRO: withdraw anything above the buffer (start + max drawdown), no cap, 80% split."
+      "note": "PRO: daily payouts of anything above the buffer (start + max drawdown), no cap, no funded consistency rule, 80% split (90% in PRO+)."
+     }
+    },
+    {
+     "id": "eod",
+     "name": "EOD",
+     "billing": "monthly",
+     "ddType": "trailing",
+     "ddNote": "End-of-day trailing at every stage",
+     "consistency": 50,
+     "minDays": 3,
+     "activation": 130,
+     "split": 80,
+     "stages": [
+      "challenge",
+      "funded"
+     ],
+     "sizes": [
+      {
+       "size": 25000,
+       "target": 1500,
+       "maxLoss": 1000,
+       "daily": 500,
+       "price": 160
+      },
+      {
+       "size": 50000,
+       "target": 3000,
+       "maxLoss": 2000,
+       "daily": 1000,
+       "price": 209
+      },
+      {
+       "size": 150000,
+       "target": 9000,
+       "maxLoss": 4500,
+       "daily": 2500,
+       "price": 499
+      }
+     ],
+     "note": "Launched 23 Nov 2026. Daily loss limit: a soft pause while above the starting balance, a breach below it. PRO daily profit cap $5,000. Check on TPT's site whether the daily limit stays in PRO+.",
+     "payout": {
+      "buffer": "maxLoss",
+      "note": "PRO: daily payouts of anything above the buffer (start + max drawdown), no cap, no funded consistency rule, 80% split (90% in PRO+)."
      }
     }
    ],
@@ -1035,5 +1107,5 @@
    "mono": "FP"
   }
  ],
- "payoutChecked": "2026-11"
+ "payoutChecked": "2026-12"
 }
