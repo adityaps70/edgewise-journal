@@ -9,7 +9,9 @@ database_id = "e4e2edf6-18fe-40f5-8c83-9a41c0c5215d"
 
 [vars]
 # Model used for every AI feature. Change any time without redeploying code.
-CLAUDE_MODEL = "claude-sonnet-5-5"
+CLAUDE_MODEL = "claude-opus-5-5"
+# quick background jobs (dashboard insight, import column reading)
+CLAUDE_MODEL_FAST = "claude-sonnet-5-5"
 # Max AI requests per user per day.
 AI_DAILY_LIMIT = "60"
 # Google sign-in (public OAuth client ID, not a secret).

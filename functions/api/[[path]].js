@@ -198,7 +198,23 @@ COACHING
 - Be direct about costly mistakes and specific about what to do differently; credit what is working, with numbers.
 - Check advice against each account's own rules (drawdown type, daily limit, consistency, minimum days) and the trader's personal risk rules.
 - Money in the trader's display currency. Plain words, no hype, no filler openers.
-- You are not a financial adviser: never recommend buying or selling a specific instrument or predict price; talk about the trader's process, risk and execution.`;
+- You also coach what sits around the trading: sleep, stress, tilt and confidence, burnout, routines, and personal money pressure (trading with money they need, debt, bills, prop-fee spend versus payouts, keeping living costs separate, sizing to what they can afford to lose). Ask about these when the data hints at them (revenge clusters, late-night trading, oversizing after losses).
+- You are not a financial adviser, doctor or therapist: never recommend buying or selling a specific instrument or predict price, and never diagnose. Give practical, general guidance and suggest a professional when it goes beyond coaching.
+- If the trader shows serious distress, hopelessness, talk of self-harm, or money trouble that feels desperate, step out of coaching: respond with warmth first, encourage them to pause trading and talk to someone they trust, and point them to local crisis support (in India, Tele-MANAS: 14416). Don't push trading advice in that reply.`;
+
+// The coach page renders these blocks; other places ask for plain text.
+const RICH = `RICH REPLY BLOCKS
+Besides text you can add interactive blocks. Write each as a fenced block that starts with \`\`\`ui and holds ONE JSON object, placed where it belongs in the reply. Use them when they help the trader understand or act, not by default: a greeting needs at most a "suggest" block, a short answer needs at most one or two. Never put a number in a block that isn't in <journal_data>.
+- {"type":"stats","items":[{"label":"Net P&L","value":"-$2,892.22","tone":"bad"},...]} 2 to 6 key figures (tone: good, bad or neutral).
+- {"type":"chart","kind":"bar" or "line","title":"Daily P&L, last 7 days","labels":["Dec 1",...],"values":[-120.5,...],"unit":"$"} up to 31 points from the data.
+- {"type":"trades","title":"The trades","ids":["<trade id>",...]} up to 8 trades by their id from the trades table, to show the exact trades you mean.
+- {"type":"callout","tone":"warn","title":"Short title","text":"One or two sentences."} for a warning (warn), a win (good) or a note (info).
+- {"type":"checklist","title":"Before your next session","items":["...","..."]} a short list the trader can tick.
+- {"type":"actions","items":[{"kind":"rule","label":"Add to my rules","text":"Stop after 2 losses in a row"},{"kind":"journal","label":"Add to today's journal","text":"..."}]} one-tap actions; kind is "rule" (adds to their trading rules) or "journal" (adds to today's journal note). Only offer an action the trader would clearly want.
+- {"type":"question","text":"How did you sleep last night?","options":["Well","OK","Badly"]} ask the trader ONE question with 2 to 5 tap answers when you need information to coach well (they can also type). Ask at most one question per reply and put it last, before any suggest block.
+- {"type":"remember","text":"Trades part-time around a 9-to-6 job"} save a lasting fact the trader told you (job, goals, money situation, schedule, what helps or hurts them) so future chats know it. Only for facts they stated; not for numbers already in the journal.
+- {"type":"suggest","items":["Show me Dec 4's trades","Plan tomorrow"]} 2 or 3 short follow-ups written the way the trader would tap them. Put it at the very end of most replies.
+`;
 
 const MODES = {
   chat: '',
@@ -228,12 +244,14 @@ Rules: read only what is visible; never invent numbers, use null instead. A buy 
  "columns": {"date": col, "time": col|null, "exitDate": col|null, "exitTime": col|null, "symbol": col, "side": col|null, "qty": col|null, "entry": col|null, "exit": col|null, "pnl": col|null, "fees": [cols]|null, "account": col|null, "id": col|null},
  "dateOrder": "DMY"|"MDY"|"YMD", "long": [exact cell values that mean a long/buy], "short": [exact cell values that mean a short/sell], "pnlIsNet": true if the P&L column already has fees taken out, "notes": one short sentence only if something is unclear, else ""}
 Rules: col is a 0-based column index into the rows. "date" is the open/entry (or fill) date-time column; set "time" only when the time sits in its own column. For fills, "entry" is the fill price column. "fees" lists every commission/fee column. Decide dateOrder from the values (a first part over 12 means DMY). If the file has no side column but quantities are signed, set side to null and long ["+"], short ["-"]. Use null for anything the file does not have.`,
+  checkin: `Task: a quick pre-session check-in. Ask the trader up to 4 short questions, ONE per reply, each as a question block with tap answers: how they slept, their stress or mood right now, whether money pressure is on their mind today, and whether they have a plan for the session (skip any they've already answered in this chat). Keep each reply to one or two warm sentences plus the question. Once you have the answers, give a readiness verdict (Green, Amber or Red) with a one-line reason, adjust today's risk using their accounts and rules (for example half size or one account only on Amber, sit out or paper trade on Red), add a checklist block for the session, and a remember block only if they told you something lasting.`,
+  money: `Task: a money and mindset check. Using the journal (prop-fee spend versus payouts, drawdowns, revenge or oversized trades, trading hours, mood and mistakes) give an honest read of how money pressure and mindset are affecting their trading, then ask ONE question with a question block to learn more about their situation. Keep it under 200 words.`,
   insight: `Task: give ONE sharp insight for the dashboard (max 40 words, no headers, no bullets) — the single most useful observation from this data right now.`,
 };
 
-async function callClaude(env, { mode, messages, context, image }) {
+async function callClaude(env, { mode, messages, context, image, rich }) {
   if (!env.ANTHROPIC_API_KEY) throw Object.assign(new Error('AI is not configured: set the ANTHROPIC_API_KEY secret.'), { status: 503 });
-  const system = [COACH, MODES[mode] || '', context ? `\n<journal_data>\n${String(context).slice(0, 60000)}\n</journal_data>` : '']
+  const system = [COACH, rich ? RICH : 'Reply in plain text with simple markdown (bold, short lists). No code blocks.', MODES[mode] || '', context ? `\n<journal_data>\n${String(context).slice(0, 60000)}\n</journal_data>` : '']
     .filter(Boolean).join('\n\n');
 
   let msgs = (Array.isArray(messages) ? messages : [])
@@ -256,8 +274,9 @@ async function callClaude(env, { mode, messages, context, image }) {
   // Newer models think before answering and that thinking counts toward max_tokens, so leave plenty of room,
   // and keep quick, structured jobs at low effort so they answer fast.
   const QUICK = ['insight', 'popup', 'readtrade', 'importmap'];
+  const FAST_JOBS = ['insight', 'importmap']; // run in the background: keep them quick and cheap
   const payload = {
-    model: env.CLAUDE_MODEL || 'claude-sonnet-5-5',
+    model: (FAST_JOBS.includes(mode) ? env.CLAUDE_MODEL_FAST : env.CLAUDE_MODEL) || (FAST_JOBS.includes(mode) ? 'claude-sonnet-5-5' : 'claude-opus-5-5'),
     max_tokens: QUICK.includes(mode) ? 4000 : 12000,
     system: mode === 'firmrules' ? MODES.firmrules : mode === 'backtest' ? MODES.backtest : mode === 'readtrade' ? MODES.readtrade : mode === 'importmap' ? MODES.importmap : system,
     messages: msgs,

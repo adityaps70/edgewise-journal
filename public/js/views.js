@@ -7,14 +7,14 @@ import {
   copiersOf, copyRatio, copyLeader, ratioFor, saveWithCopies, copySiblings, syncCopies, copyOfTrade as copyOfTradeX,
   FT, exitStats, passForecast, autoTags, runAgents, tagList, accCost, COST_FIELDS, TIMEFRAMES, EXIT_BEHAVIOR, edgeScore, zoneOf, durationMin, durationBucket, setupsOf, severeCombo, lateLoss, mastery, HOT,
   goalIdea, tradesLeft, passStatus, payoutStatus,
-} from './core.js?v=b068177d';
-import { enterPage, animateData, segInit, segSelect, openModal, closeModal, toast, flash, pop, shake, wobble, cardStack, countUp } from './motion.js?v=b068177d';
-import { equityChart, tubes, hbars, bindTips, drill as drillStore, radar, reg } from './charts.js?v=b068177d';
+} from './core.js?v=80e3dea6';
+import { enterPage, animateData, segInit, segSelect, openModal, closeModal, toast, flash, pop, shake, wobble, cardStack, countUp } from './motion.js?v=80e3dea6';
+import { equityChart, tubes, hbars, bindTips, drill as drillStore, radar, reg } from './charts.js?v=80e3dea6';
 const drillMap = () => drillStore;
-import { slider, setSlider, liveRate, fxAgo, soundOn, setSound, refreshDate } from './ui.js?v=b068177d';
-import * as MS from './milestones.js?v=b068177d';
-import * as V3m from './views3.js?v=b068177d';
-import { catalog, firmById, planRules, defaultDaily, dailyCap, STAGE_LABEL, mono, firstStage, isInstant } from './firms.js?v=b068177d';
+import { slider, setSlider, liveRate, fxAgo, soundOn, setSound, refreshDate } from './ui.js?v=80e3dea6';
+import * as MS from './milestones.js?v=80e3dea6';
+import * as V3m from './views3.js?v=80e3dea6';
+import { catalog, firmById, planRules, defaultDaily, dailyCap, STAGE_LABEL, mono, firstStage, isInstant } from './firms.js?v=80e3dea6';
 
 let H = { go: () => {}, refresh: () => {}, rerenderShell: () => {} };
 export const setHooks = (h) => (H = h);
@@ -161,7 +161,7 @@ export function overview(el) {
   el.querySelector('[data-act="log"]').onclick = () => tradeModal(); { const b = el.querySelector('[data-act="shot"]'); if (b) b.onclick = () => tradeModal(null, {}, { shot: true }); }
   el.querySelector('[data-act="review"]').onclick = () => H.go('coach', { run: 'week' });
   el.querySelector('[data-act="hide"]').onclick = (e) => { el.classList.toggle('is-masked'); wobble(e.currentTarget); };
-  import('./views3.js?v=b068177d').then((V3) => V3.weeklyDigest($('#digest', el)));
+  import('./views3.js?v=80e3dea6').then((V3) => V3.weeklyDigest($('#digest', el)));
   const ins = el.querySelector('[data-act="insight"]');
   if (ins) ins.onclick = async () => {
     const box = $('#insight', el); box.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; wobble(ins);
@@ -281,7 +281,7 @@ export function trades(el) {
   $('#fOut', el).onchange = (e) => { TF.outcome = e.target.value; draw(); };
   $('#fQ', el).oninput = (e) => { TF.q = e.target.value; draw(); };
   el.querySelector('[data-act="log"]').onclick = () => tradeModal(); { const b = el.querySelector('[data-act="shot"]'); if (b) b.onclick = () => tradeModal(null, {}, { shot: true }); }
-  el.querySelector('[data-act="csv"]').onclick = () => import('./views4.js?v=b068177d').then((V4) => V4.importModal());
+  el.querySelector('[data-act="csv"]').onclick = () => import('./views4.js?v=80e3dea6').then((V4) => V4.importModal());
   draw(); after(el);
 }
 
@@ -395,7 +395,7 @@ export function tradeModal(t0, preset = {}, opts = {}) {
   m.el.addEventListener('click', () => setTimeout(mScore));
   const durHint = () => { const f = formData(m.el); const d = durationMin({ date: f.date, time: f.time, exitTime: f.exitTime }); $('#durHint', m.el).textContent = d !== null ? `held ${d < 60 ? Math.round(d) + ' min' : (d / 60).toFixed(1) + ' h'}` : ''; };
   m.el.addEventListener('input', durHint); durHint(); setTimeout(mScore);
-  $$('#tTabs button', m.el).forEach((b) => b.onclick = () => { $$('#tTabs button', m.el).forEach((x) => x.classList.toggle('is-on', x === b)); $$('[data-pane]', m.el).forEach((p) => (p.hidden = p.dataset.pane !== b.dataset.tab)); const pane = $(`[data-pane="${b.dataset.tab}"]`, m.el); if (b.dataset.tab === 'e') { read(); import('./views4.js?v=b068177d').then((V4) => V4.replay($('#replayBox', m.el), { ...t }, { onExcursion: ({ mae, mfe }) => { $('[name="mae"]', m.el).value = mae; $('[name="mfe"]', m.el).value = mfe; } })); } if (window.gsap) window.gsap.fromTo(pane, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }); });
+  $$('#tTabs button', m.el).forEach((b) => b.onclick = () => { $$('#tTabs button', m.el).forEach((x) => x.classList.toggle('is-on', x === b)); $$('[data-pane]', m.el).forEach((p) => (p.hidden = p.dataset.pane !== b.dataset.tab)); const pane = $(`[data-pane="${b.dataset.tab}"]`, m.el); if (b.dataset.tab === 'e') { read(); import('./views4.js?v=80e3dea6').then((V4) => V4.replay($('#replayBox', m.el), { ...t }, { onExcursion: ({ mae, mfe }) => { $('[name="mae"]', m.el).value = mae; $('[name="mfe"]', m.el).value = mfe; } })); } if (window.gsap) window.gsap.fromTo(pane, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }); });
   const gHint = () => { const g = $('#gradeC .is-on', m.el)?.dataset.v; const bg = P().risk?.byGrade; $('#gradeHint', m.el).textContent = g && bg && num(bg[g]) ? `your ${g} risk: ${money(bg[g])}` : g ? '' : 'A+ high conviction · B normal · C low probability'; };
   $$('#gradeC .chip', m.el).forEach((c) => c.onclick = () => { const on = c.classList.contains('is-on'); $$('#gradeC .chip', m.el).forEach((x) => x.classList.remove('is-on')); if (!on) c.classList.add('is-on'); pop(c); gHint(); hint(); });
   gHint();
@@ -1080,51 +1080,118 @@ function setupModal(s0) {
 }
 
 // ======================================================================= AI COACH
+// ---------------------------------------------------------------- AI coach: rich replies (stats, charts, trades, questions, actions)
+const UI_RE = /```ui\s*([\s\S]*?)```/g;
+function parseReply(text) {
+  const parts = []; let last = 0; let m; const src = String(text || '');
+  UI_RE.lastIndex = 0;
+  while ((m = UI_RE.exec(src))) { if (m.index > last) parts.push({ md: src.slice(last, m.index) }); try { parts.push({ ui: JSON.parse(m[1]) }); } catch (e) { /* a broken block is skipped */ } last = UI_RE.lastIndex; }
+  if (last < src.length) parts.push({ md: src.slice(last).replace(/```ui[\s\S]*$/, '') });
+  return parts;
+}
+function miniChart(b) {
+  const vals = (b.values || []).map(Number).filter((x) => Number.isFinite(x)).slice(0, 31); if (!vals.length) return '';
+  const labels = (b.labels || []).slice(0, vals.length); const W = 560; const Hh = 150; const pad = 22; const mx = Math.max(0, ...vals); const mn = Math.min(0, ...vals); const span = mx - mn || 1;
+  const y = (x) => pad / 2 + (Hh - pad * 1.5) * (1 - (x - mn) / span); const zero = y(0); const bw = (W - 8) / vals.length;
+  const fmt = (x) => (b.unit === '$' ? money(x) : `${Math.round(x * 100) / 100}${b.unit && b.unit !== '$' ? b.unit : ''}`);
+  const body = b.kind === 'line'
+    ? `<polyline fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" points="${vals.map((x, i) => `${4 + i * bw + bw / 2},${y(x)}`).join(' ')}"/>${vals.map((x, i) => `<circle cx="${4 + i * bw + bw / 2}" cy="${y(x)}" r="3" fill="var(--accent)"><title>${esc(labels[i] || '')}: ${esc(fmt(x))}</title></circle>`).join('')}`
+    : vals.map((x, i) => `<rect x="${4 + i * bw + bw * 0.15}" width="${bw * 0.7}" y="${Math.min(y(x), zero)}" height="${Math.max(1.5, Math.abs(y(x) - zero))}" rx="3" fill="${x < 0 ? 'var(--bad)' : 'var(--good)'}"><title>${esc(labels[i] || '')}: ${esc(fmt(x))}</title></rect>`).join('');
+  const lab = vals.length <= 12 ? labels.map((l, i) => `<text x="${4 + i * bw + bw / 2}" y="${Hh - 2}" text-anchor="middle">${esc(String(l).slice(0, 8))}</text>`).join('') : '';
+  return `<figure class="cb cb--chart">${b.title ? `<figcaption>${esc(b.title)}</figcaption>` : ''}<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img" aria-label="${esc(b.title || 'chart')}"><line x1="0" x2="${W}" y1="${zero}" y2="${zero}" stroke="var(--line-2)"/>${body}${lab}</svg></figure>`;
+}
+function uiBlock(b, k, live) {
+  const T = b.type;
+  if (T === 'stats') return `<div class="cb cb--stats">${(b.items || []).slice(0, 6).map((i) => `<div><small>${esc(i.label || '')}</small><b class="${i.tone === 'good' ? 'good' : i.tone === 'bad' ? 'bad' : ''}">${esc(String(i.value ?? ''))}</b></div>`).join('')}</div>`;
+  if (T === 'chart') return miniChart(b);
+  if (T === 'trades') { const list = (b.ids || []).map((id) => S.trade.find((t) => t.id === id || t.id.startsWith(String(id)))).filter(Boolean).slice(0, 8); return list.length ? `<div class="cb cb--trades">${b.title ? `<small class="cb__t">${esc(b.title)}</small>` : ''}${tradeList(list)}</div>` : ''; }
+  if (T === 'callout') return `<div class="cb cb--callout is-${['warn', 'good', 'info'].includes(b.tone) ? b.tone : 'info'}">${icon(b.tone === 'good' ? 'check' : b.tone === 'warn' ? 'flag' : 'info')}<span>${b.title ? `<b>${esc(b.title)}</b>` : ''}${esc(b.text || '')}</span></div>`;
+  if (T === 'checklist') return `<div class="cb cb--check">${b.title ? `<small class="cb__t">${esc(b.title)}</small>` : ''}${(b.items || []).slice(0, 8).map((i) => `<label class="cb__ck"><input type="checkbox"><span>${esc(i)}</span></label>`).join('')}</div>`;
+  if (T === 'actions') return `<div class="cb cb--actions">${(b.items || []).filter((a) => ['rule', 'journal'].includes(a.kind) && a.text).slice(0, 3).map((a, i) => `<button class="btn btn--sm" data-cact="${k}:${i}">${icon(a.kind === 'rule' ? 'shield' : 'note')}${esc(a.label || (a.kind === 'rule' ? 'Add to my rules' : "Add to today's journal"))}</button>`).join('')}</div>`;
+  if (T === 'question') return `<div class="cb cb--q"><b>${esc(b.text || '')}</b>${live ? `<div class="chips">${(b.options || []).slice(0, 5).map((o) => `<button class="chip" data-cans="${esc(o)}">${esc(o)}</button>`).join('')}</div><small class="muted">Tap an answer or type your own</small>` : ''}</div>`;
+  if (T === 'remember') return `<div class="cb cb--mem">${icon('brain')}<span>Noted for next time: ${esc(b.text || '')}</span></div>`;
+  if (T === 'suggest') return live ? `<div class="cb cb--sug">${(b.items || []).slice(0, 3).map((o) => `<button class="chip" data-cans="${esc(o)}">${esc(o)}</button>`).join('')}</div>` : '';
+  return '';
+}
+const replyHTML = (text, idx, live) => parseReply(text).map((p, j) => (p.md !== undefined ? md(p.md) : uiBlock(p.ui, `${idx}.${j}`, live))).join('');
+const hasQuestion = (text) => parseReply(text).some((p) => p.ui?.type === 'question');
+function rememberFrom(text) {
+  const notes = parseReply(text).filter((p) => p.ui?.type === 'remember' && p.ui.text).map((p) => String(p.ui.text).slice(0, 200)); if (!notes.length) return;
+  const cur = P().coachNotes || []; const add = notes.filter((n) => !cur.some((c) => c.text.toLowerCase() === n.toLowerCase())).map((text2) => ({ id: uid(), text: text2, at: today() }));
+  if (add.length) saveProfile({ ...P(), coachNotes: [...cur, ...add].slice(-30) });
+}
+
 export function coach(el, opts = {}) {
   const chat = S.chat.find((c) => c.id === 'main') || { id: 'main', messages: [] };
   chat.messages = chat.messages.filter((m) => String(m.content || '').trim()); // drop blank replies left by an earlier bug
   const quick = [
-    ['Weekly review', 'week', 'Review my last 7 days.'], ['Plan tomorrow', 'plan', 'Build my game plan for the next session.'],
-    ['Biggest leak', 'chat', 'What is my single most expensive habit right now, in dollars? Show the trades.'],
-    ['On track?', 'chat', 'Am I on track for my payout goal and my accounts\' targets? What do I need per day from here?'],
-    ['Best setup', 'chat', 'Which setup, symbol and time window is my real edge? Where should I size up or stop trading?'],
-    ['Prop risk check', 'chat', 'Check every live prop account: how close am I to each drawdown and daily limit, and what is a safe max loss per trade for each?'],
+    ['Check-in', 'checkin', 'Check me in before I trade.', 'heart'], ['Weekly review', 'week', 'Review my last 7 days.', 'calendar'], ['Plan tomorrow', 'plan', 'Build my game plan for the next session.', 'plan'],
+    ['Biggest leak', 'chat', 'What is my single most expensive habit right now, in dollars? Show the trades.', 'flag'],
+    ['On track?', 'chat', 'Am I on track for my payout goal and my accounts\' targets? What do I need per day from here?', 'target'],
+    ['Best setup', 'chat', 'Which setup, symbol and time window is my real edge? Where should I size up or stop trading?', 'star'],
+    ['Prop risk check', 'chat', 'Check every live prop account: how close am I to each drawdown and daily limit, and what is a safe max loss per trade for each?', 'shield'],
+    ['Money & mindset', 'money', 'How are money pressure and my mindset affecting my trading?', 'brain'],
   ];
-  el.innerHTML = `<div class="page">${phead('Your numbers, explained', 'AI coach', 'Ask anything about your trading. The coach reads your whole journal: trades, accounts, rules, payouts and notes.', '')}
+  el.innerHTML = `<div class="page">${phead('Your numbers, explained', 'AI coach', 'Your trading coach: it reads your whole journal, asks you questions, and helps with the mindset and money side too.', '')}
   ${S.ai.configured ? '' : `<div class="note" style="margin-bottom:var(--gap)">${icon('info')}<span>AI is not switched on yet. Please try again later.</span></div>`}
   <div class="coach"><section class="card card--flush chat"><div class="chat__log" id="log"></div>
-    <div class="chat__in"><textarea class="in" id="q" rows="1" placeholder="Ask the coach…"></textarea><button class="rbtn rbtn--accent" id="send" aria-label="Send">${icon('send')}</button></div></section>
+    <div class="chat__in"><textarea class="in" id="q" rows="1" placeholder="Ask the coach anything: trades, rules, money, mindset…"></textarea><button class="rbtn rbtn--accent" id="send" aria-label="Send">${icon('send')}</button></div></section>
     <div class="grid" style="align-content:start">
       ${card('Quick reviews', 'One tap, full read', `<div class="chips">${quick.map(([l], i) => `<button class="chip" data-q="${i}">${l}</button>`).join('')}</div>`)}
-      ${card('Context sent', '', `<p class="muted" style="margin:0;font-size:var(--fs-md)">${S.trade.length} trades, ${S.account.length} accounts, ${S.payout.length} payouts, ${S.journal.length} journal days, ${S.rule.length} rules. Each question uses 1 of your daily AI credits.</p><div class="row" style="margin-top:12px"><button class="btn btn--sm btn--ghost" id="clear">${icon('trash')}Clear chat</button></div>`)}
+      <section class="card"><div class="chead"><div class="chead__text"><h3>What the coach knows</h3><p>Things you've told it, used in every chat</p></div></div><div id="cNotes"></div></section>
+      ${card('Context sent', '', `<p class="muted" style="margin:0;font-size:var(--fs-md)">${S.trade.length} trades, ${S.account.length} accounts, ${S.payout.length} payouts, ${S.journal.length} journal days, ${S.rule.length} rules. Each message uses 1 of your daily AI credits.</p><div class="row" style="margin-top:12px"><button class="btn btn--sm btn--ghost" id="clear">${icon('trash')}Clear chat</button></div>`)}
     </div></div></div>`;
   const log = $('#log', el);
+  const notesUI = () => {
+    const n = P().coachNotes || []; const box = $('#cNotes', el);
+    box.innerHTML = n.length ? `<div class="cnotes">${n.map((x) => `<div class="cnote"><span>${esc(x.text)}</span><button class="ibtn ibtn--sm" data-cdel="${x.id}" aria-label="Forget this">${icon('close')}</button></div>`).join('')}</div>` : `<p class="muted" style="margin:0;font-size:var(--fs-sm)">Nothing yet. Tell the coach about your schedule, goals or money situation, or do a Check-in, and it'll remember what matters.</p>`;
+    $$('[data-cdel]', box).forEach((b) => (b.onclick = () => { saveProfile({ ...P(), coachNotes: (P().coachNotes || []).filter((x) => x.id !== b.dataset.cdel) }); notesUI(); }));
+  };
+  const lastAI = () => { for (let i = chat.messages.length - 1; i >= 0; i--) if (chat.messages[i].role === 'assistant') return i; return -1; };
   const render = (animateLast = false) => {
-    log.innerHTML = chat.messages.length ? chat.messages.map((m) => `<div class="msg msg--${m.role === 'user' ? 'user' : 'ai'}">${m.role === 'user' ? esc(m.content).replace(/\n/g, '<br>') : md(m.content)}</div>`).join('')
-      : `<div class="empty" style="margin:auto">${icon('coach')}<b>Ask your first question</b>Try “Why do I lose on Mondays?” or tap a quick review.</div>`;
+    const li = lastAI();
+    log.innerHTML = chat.messages.length ? chat.messages.map((m, i) => `<div class="msg msg--${m.role === 'user' ? 'user' : 'ai'}">${m.role === 'user' ? esc(m.content).replace(/\n/g, '<br>') : replyHTML(m.content, i, i === li && i === chat.messages.length - 1)}</div>`).join('')
+      : `<div class="cwel"><span class="cwel__ico">${icon('coach')}</span><b>Hi${P().name ? ' ' + esc(P().name.split(' ')[0]) : ''}, what are we working on?</b><p>Ask about your trades, check in before a session, or talk through the money and mindset side.</p>
+        <div class="cwel__g">${[[0, 'Check in before I trade', 'Sleep, stress, money, plan: get a green, amber or red light'], [1, 'Review my week', 'Scorecard, edge, leaks and next week'], [3, 'Find my biggest leak', 'The habit costing you most, with the trades'], [7, 'Money & mindset', 'How pressure and tilt show up in your trading']].map(([i, h, d]) => `<button class="cwel__c" data-q="${i}">${icon(quick[i][3])}<span><b>${h}</b><small>${d}</small></span></button>`).join('')}</div></div>`;
     log.scrollTop = log.scrollHeight;
     if (animateLast && window.gsap && log.lastElementChild) window.gsap.fromTo(log.lastElementChild, { opacity: 0, y: 14, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.6)', transformOrigin: chat.messages.at(-1)?.role === 'user' ? '100% 100%' : '0% 100%' });
+    bind();
   };
-  const ask = async (text, mode = 'chat') => {
-    if (!text.trim()) return;
+  const bind = () => {
+    $$('[data-cans]', log).forEach((b) => (b.onclick = () => ask(b.dataset.cans)));
+    $$('[data-q]', log).forEach((b) => (b.onclick = () => { const [, mode, text] = quick[+b.dataset.q]; ask(text, mode); }));
+    $$('[data-trade]', log).forEach((r) => (r.onclick = () => tradeModal(S.trade.find((t) => t.id === r.dataset.trade))));
+    $$('[data-cact]', log).forEach((b) => (b.onclick = () => {
+      const [mi, pj, ai2] = b.dataset.cact.split(/[.:]/).map(Number); const blk = parseReply(chat.messages[mi]?.content)[pj]?.ui; const a = blk?.items?.filter((x) => ['rule', 'journal'].includes(x.kind) && x.text)[ai2]; if (!a) return;
+      if (a.kind === 'rule') { if (!S.rule.some((r) => r.text.toLowerCase() === a.text.toLowerCase())) save('rule', { text: a.text }); toast('Added to your rules', icon('check')); }
+      else { const id = 'j' + today(); const j = S.journal.find((x) => x.id === id || x.date === today()) || { id, date: today() }; save('journal', { ...j, pre: [j.pre, a.text].filter(Boolean).join('\n') }); toast("Added to today's journal", icon('check')); }
+      b.disabled = true; b.innerHTML = `${icon('check')}Done`;
+    }));
+  };
+  let busy = false;
+  const ask = async (text, mode) => {
+    if (!text.trim() || busy) return;
     if (!S.ai.configured) { toast('AI is not switched on yet', icon('info')); return; }
+    mode = mode || chat.flow || 'chat'; busy = true;
     chat.messages.push({ role: 'user', content: text }); render(true);
-    const typing = document.createElement('div'); typing.className = 'msg msg--ai'; typing.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; log.append(typing); log.scrollTop = log.scrollHeight;
+    const typing = document.createElement('div'); typing.className = 'msg msg--ai'; typing.innerHTML = '<span class="typing"><i></i><i></i><i></i></span><small class="muted typing__t">Coach is thinking…</small>'; log.append(typing); log.scrollTop = log.scrollHeight;
     try {
       const trades = mode === 'week' ? inRange(S.trade, addDays(today(), -7), today()) : undefined;
-      const r = await API.ai({ mode, context: aiContext({ trades, focus: mode === 'week' ? 'last 7 days' : undefined }), messages: chat.messages.slice(-12) });
-      chat.messages.push({ role: 'assistant', content: r.text });
-    } catch (e) { chat.messages.push({ role: 'assistant', content: '⚠️ ' + e.message }); }
-    chat.messages = chat.messages.slice(-60); save('chat', chat); render(true);
+      const r = await API.ai({ mode, rich: true, context: aiContext({ trades, focus: mode === 'week' ? 'last 7 days' : undefined }), messages: chat.messages.slice(-14).map(({ role, content }) => ({ role, content })) });
+      chat.messages.push({ role: 'assistant', content: r.text }); rememberFrom(r.text);
+      chat.flow = hasQuestion(r.text) && ['checkin', 'money'].includes(mode) ? mode : 'chat'; // a check-in keeps going until the coach stops asking
+    } catch (e) { chat.messages.push({ role: 'assistant', content: '⚠️ ' + e.message }); chat.flow = 'chat'; }
+    chat.messages = chat.messages.slice(-60); save('chat', chat); busy = false; render(true); notesUI();
   };
-  render();
+  render(); notesUI();
   const q = $('#q', el);
   q.oninput = () => { q.style.height = 'auto'; q.style.height = Math.min(160, q.scrollHeight) + 'px'; };
-  q.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const v = q.value; q.value = ''; q.oninput(); ask(v); } };
-  $('#send', el).onclick = (e) => { wobble(e.currentTarget); const v = q.value; q.value = ''; q.oninput(); ask(v); };
-  $$('[data-q]', el).forEach((b) => b.onclick = () => { const [, mode, text] = quick[+b.dataset.q]; ask(text, mode); });
-  $('#clear', el).onclick = () => { chat.messages = []; save('chat', chat); render(); };
+  q.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const v2 = q.value; q.value = ''; q.oninput(); ask(v2); } };
+  $('#send', el).onclick = (e) => { wobble(e.currentTarget); const v2 = q.value; q.value = ''; q.oninput(); ask(v2); };
+  $$('.card [data-q]', el).forEach((b) => b.onclick = () => { const [, mode, text] = quick[+b.dataset.q]; ask(text, mode); });
+  $('#clear', el).onclick = () => { chat.messages = []; chat.flow = 'chat'; save('chat', chat); render(); };
   if (opts.run === 'week') setTimeout(() => ask('Review my last 7 days.', 'week'), 700);
+  if (opts.run === 'checkin') setTimeout(() => ask('Check me in before I trade.', 'checkin'), 700);
   after(el);
 }
 
@@ -1149,12 +1216,12 @@ export function settings(el) {
   $('#sMkSave', el).onclick = () => { const pv = {}; ($('[name=pv]', el).value || '').split(',').forEach((s) => { const [k, v] = s.split('='); if (k && v) pv[k.trim().toUpperCase()] = num(v); }); saveProfile({ ...P(), markets: $$('#sMk .is-on', el).map((c) => c.dataset.v), instruments: $('[name=inst]', el).value.split(',').map((s) => s.trim().toUpperCase()).filter(Boolean), pointValues: pv }); toast('Saved', icon('check')); };
   segBind(el, '#sTheme', (v) => { const b = $('#sTheme .is-on', el).getBoundingClientRect(); window.__switchTheme(v, b.left + b.width / 2, b.top + b.height / 2); });
   $('#sFrost', el).oninput = (e) => { document.documentElement.style.setProperty('--frost', e.target.value); try { localStorage.setItem('ew_frost', e.target.value); } catch (er) {} };
-  { const up = $('#upgPreview', el); if (up) up.onclick = () => import('./plan.js?v=b068177d').then((m) => m.upgradeModal()); }
-  { const pm = $('#proMore', el); if (pm) pm.onclick = () => import('./plan.js?v=b068177d').then((m) => m.checkout(pm)); }
-  { const pu = $('#planUse', el); if (pu) import('./plan.js?v=b068177d').then((m) => { pu.innerHTML = m.usageHTML(false) + `<p class="muted" style="margin:10px 0 0;font-size:var(--fs-sm)">Pro is ${m.priceTxt()}/month: unlimited trades and imports, AI coach 60 requests a day, screenshot logging, replay and AI backtests.</p>`; m.bindUsage(pu); }); }
-  { const pv = $('#petPv', el); if (pv) import('./pet.js?v=b068177d').then((m) => (pv.innerHTML = m.petPreview('pip'))); }
-  $('#sPet', el).onclick = (e) => { const on = e.currentTarget.classList.toggle('is-on'); $('#petMoveRow', el).style.display = on ? '' : 'none'; import('./pet.js?v=b068177d').then((m) => m.setPet(on)); };
-  segBind(el, '#sPetMove', (v) => import('./pet.js?v=b068177d').then((m) => m.setFollow(v === 'follow')));
+  { const up = $('#upgPreview', el); if (up) up.onclick = () => import('./plan.js?v=80e3dea6').then((m) => m.upgradeModal()); }
+  { const pm = $('#proMore', el); if (pm) pm.onclick = () => import('./plan.js?v=80e3dea6').then((m) => m.checkout(pm)); }
+  { const pu = $('#planUse', el); if (pu) import('./plan.js?v=80e3dea6').then((m) => { pu.innerHTML = m.usageHTML(false) + `<p class="muted" style="margin:10px 0 0;font-size:var(--fs-sm)">Pro is ${m.priceTxt()}/month: unlimited trades and imports, AI coach 60 requests a day, screenshot logging, replay and AI backtests.</p>`; m.bindUsage(pu); }); }
+  { const pv = $('#petPv', el); if (pv) import('./pet.js?v=80e3dea6').then((m) => (pv.innerHTML = m.petPreview('pip'))); }
+  $('#sPet', el).onclick = (e) => { const on = e.currentTarget.classList.toggle('is-on'); $('#petMoveRow', el).style.display = on ? '' : 'none'; import('./pet.js?v=80e3dea6').then((m) => m.setPet(on)); };
+  segBind(el, '#sPetMove', (v) => import('./pet.js?v=80e3dea6').then((m) => m.setFollow(v === 'follow')));
   $('#sSnd', el).onclick = (e) => { const on = e.currentTarget.classList.toggle('is-on'); setSound(on); };
   $('#sRM', el).onclick = (e) => { e.currentTarget.classList.toggle('is-on'); try { localStorage.setItem('ew_rm', e.currentTarget.classList.contains('is-on') ? '1' : '0'); } catch (er) {} toast('Reload to apply', icon('info')); };
   $('#sExp', el).onclick = () => { const o = { exportedAt: new Date().toISOString(), profile: S.profile }; ['account', 'trade', 'payout', 'plan', 'journal', 'setup', 'rule'].forEach((k) => (o[k] = S[k])); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 2)], { type: 'application/json' })); a.download = `smarttrade-${today()}.json`; a.click(); };

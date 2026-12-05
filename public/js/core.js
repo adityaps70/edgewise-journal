@@ -498,6 +498,7 @@ export function aiContext({ trades, focus } = {}) {
   const last30 = stats(inRange(all, ...rangeFor('30d')));
   const lines = [];
   lines.push(`Trader: ${p.name || 'Trader'} | markets: ${(p.markets || []).join(', ')} | instruments: ${(p.instruments || []).join(', ')} | style: ${p.style || '-'} | display currency: ${cur()} | today: ${today()}`);
+  if ((p.coachNotes || []).length) lines.push('What the trader has told the coach before: ' + p.coachNotes.map((n) => n.text).join(' | '));
   if (p.risk) lines.push(`Personal risk rules: max daily loss ${p.risk.maxDailyLoss || '-'}, max trades/day ${p.risk.maxTrades || 'no limit'}, sizing: ${p.risk.mode === 'grade' && p.risk.byGrade ? 'by setup grade (' + Object.entries(p.risk.byGrade).map(([k, v]) => k + ' ' + v).join(', ') + ')' : p.risk.mode === 'fixed' ? 'fixed ' + p.risk.perTrade + ' per trade' : 'decided per trade'}`);
   if (copies) lines.push(`Copy trading: ${copies} trades are copies of the same decisions on copier accounts. Trade counts, win rates and P&L below count each decision once, on the account it was logged on.`);
   if (S.rule.length) lines.push('Rules: ' + S.rule.map((r) => r.text).join(' | '));
@@ -523,8 +524,8 @@ export function aiContext({ trades, focus } = {}) {
   g('By mistake', (t) => (t.mistakes || []).filter((x) => x !== 'None')); g('By weekday', (t) => parseISO(t.date).toLocaleDateString('en-US', { weekday: 'short' }));
   g('By side', (t) => t.side); g('By setup grade', (t) => t.grade); g('By entry timeframe', (t) => t.tf); g('By trend alignment', (t) => t.trend); g('By exit behaviour', (t) => t.exitBehavior); g('By outcome detachment', (t) => (t.neutral === true ? 'detached' : t.neutral === false ? 'attached' : undefined)); g('By hold time', (t) => durationBucket(t));
   const rows = (trades || all.slice(-120));
-  lines.push(`\nTrades (${focus || 'most recent'}):\ndate,time,exit_time,account,symbol,side,qty,entry,exit,stop,net,R,setups,grade,timeframe,trend,session,emotion,exit_behaviour,detachment,mindset_score,mistakes,rules_followed,rating,notes`);
-  rows.forEach((t) => lines.push([t.date, t.time, t.exitTime, accName(t.accountId), t.symbol, t.side, t.qty, t.entry, t.exit, t.stop, net(t).toFixed(2), rMultiple(t)?.toFixed(2) ?? '', setupsOf(t).join('+'), t.grade, t.tf, t.trend, t.session, t.emotion, t.exitBehavior, t.neutral === undefined ? '' : t.neutral ? 'detached' : 'attached', edgeScore(t) ?? '', (t.mistakes || []).join('/'), t.followedPlan === false ? 'no' : 'yes', t.rating || '', [t.notePlan, t.noteExec, t.noteLesson, t.notes].filter(Boolean).join(' | ').replace(/\s+/g, ' ').slice(0, 200)].map((v) => String(v ?? '').replace(/,/g, ';')).join(',')));
+  lines.push(`\nTrades (${focus || 'most recent'}):\nid,date,time,exit_time,account,symbol,side,qty,entry,exit,stop,net,R,setups,grade,timeframe,trend,session,emotion,exit_behaviour,detachment,mindset_score,mistakes,rules_followed,rating,notes`);
+  rows.forEach((t) => lines.push([t.id, t.date, t.time, t.exitTime, accName(t.accountId), t.symbol, t.side, t.qty, t.entry, t.exit, t.stop, net(t).toFixed(2), rMultiple(t)?.toFixed(2) ?? '', setupsOf(t).join('+'), t.grade, t.tf, t.trend, t.session, t.emotion, t.exitBehavior, t.neutral === undefined ? '' : t.neutral ? 'detached' : 'attached', edgeScore(t) ?? '', (t.mistakes || []).join('/'), t.followedPlan === false ? 'no' : 'yes', t.rating || '', [t.notePlan, t.noteExec, t.noteLesson, t.notes].filter(Boolean).join(' | ').replace(/\s+/g, ' ').slice(0, 200)].map((v) => String(v ?? '').replace(/,/g, ';')).join(',')));
   const js = S.journal.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10);
   if (js.length) lines.push('\nRecent daily journal:\n' + js.map((j) => `${j.date} mood ${j.mood || '-'}/5, followed plan: ${j.followedPlan ? 'yes' : 'no'}. Pre: ${(j.pre || '').slice(0, 200)} Post: ${(j.post || '').slice(0, 300)}`).join('\n'));
   return lines.join('\n');
@@ -532,8 +533,8 @@ export function aiContext({ trades, focus } = {}) {
 
 // ------------------------------------------------------------------ markdown-lite for AI output
 export function md(text) {
-  const lines = esc(text).split('\n'); let out = ''; let inList = false;
-  const inline = (s) => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  const lines = esc(String(text || '').replace(/```ui[\s\S]*?(```|$)/g, '').replace(/```[a-z]*\n?/g, '')).split('\n'); let out = ''; let inList = false;
+  const inline = (s) => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])_([^_]+)_(?=[\s).,!?]|$)/g, '$1<i>$2</i>').replace(/`([^`]+)`/g, '<code>$1</code>');
   lines.forEach((l) => {
     const h = l.match(/^#{1,4}\s+(.*)/); const li = l.match(/^\s*[-*•]\s+(.*)/) || l.match(/^\s*\d+[.)]\s+(.*)/);
     if (li) { if (!inList) { out += '<ul>'; inList = true; } out += `<li>${inline(li[1])}</li>`; return; }
@@ -594,6 +595,7 @@ const I = {
   bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   long: '<path d="M7 17 17 7M8 7h9v9"/>', short: '<path d="M7 7l10 10M17 8v9H8"/>',
+  heart: '<path d="M12 20s-7-4.4-9.2-8.6C1.4 8.6 3 5 6.4 5c2 0 3.3 1.1 4 2.3h3.2C14.3 6.1 15.6 5 17.6 5 21 5 22.6 8.6 21.2 11.4 19 15.6 12 20 12 20z"/>',
   award: '<circle cx="12" cy="9" r="6"/><path d="m8.5 13.8-1.5 7.2 5-3 5 3-1.5-7.2"/>',
   star: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
