@@ -239,27 +239,33 @@ async function callClaude(env, { mode, messages, context, image }) {
     }
   }
 
-  const res = await fetch('https://api.anthropic.com/v1/messages', {
+  // Newer models think before answering and that thinking counts toward max_tokens, so leave plenty of room,
+  // and keep quick, structured jobs at low effort so they answer fast.
+  const QUICK = ['insight', 'popup', 'readtrade', 'importmap'];
+  const payload = {
+    model: env.CLAUDE_MODEL || 'claude-sonnet-5-5',
+    max_tokens: QUICK.includes(mode) ? 4000 : 12000,
+    system: mode === 'firmrules' ? MODES.firmrules : mode === 'backtest' ? MODES.backtest : mode === 'readtrade' ? MODES.readtrade : mode === 'importmap' ? MODES.importmap : system,
+    messages: msgs,
+    output_config: { effort: QUICK.includes(mode) ? 'low' : 'medium' },
+    ...(mode === 'firmrules' ? { tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 4 }] } : {}),
+  };
+  const post = (p) => fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
-    headers: {
-      'x-api-key': env.ANTHROPIC_API_KEY,
-      'anthropic-version': '2023-06-01',
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify({
-      model: env.CLAUDE_MODEL || 'claude-sonnet-5-5',
-      max_tokens: mode === 'insight' ? 200 : 1500,
-      system: mode === 'firmrules' ? MODES.firmrules : mode === 'backtest' ? MODES.backtest : mode === 'readtrade' ? MODES.readtrade : mode === 'importmap' ? MODES.importmap : system,
-      messages: msgs,
-      ...(mode === 'firmrules' ? { tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 4 }] } : {}),
-    }),
+    headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+    body: JSON.stringify(p),
   });
-  const body = await res.json().catch(() => ({}));
+  let res = await post(payload); let body = await res.json().catch(() => ({}));
+  // a model without the effort setting: ask again without it
+  if (!res.ok && res.status === 400 && /output_config|effort/i.test(body?.error?.message || '')) { delete payload.output_config; res = await post(payload); body = await res.json().catch(() => ({})); }
   if (!res.ok) {
     const msg = body?.error?.message || `AI service error ${res.status}`;
     throw Object.assign(new Error(msg), { status: 502 });
   }
-  return (body.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
+  const text = (body.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
+  if (!text) throw Object.assign(new Error(body.stop_reason === 'max_tokens' ? 'The coach ran out of room before answering. Try a narrower question.' : 'The coach returned an empty answer. Please try again.'), { status: 502 });
+  if (body.stop_reason === 'max_tokens') return text + '\n\n(Answer cut short. Ask a follow-up to continue.)';
+  return text;
 }
 
 async function bumpUsage(env, userId, plan) {
