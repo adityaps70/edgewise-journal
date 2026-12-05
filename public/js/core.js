@@ -511,11 +511,18 @@ export function aiContext({ trades, focus } = {}) {
   S.payout.forEach((p2) => lines.push(`Payout ${accName(p2.accountId)} ${money(p2.amount || p2.estimate)} status ${p2.status} req ${p2.reqDate || '-'} credited ${p2.creditDate || '-'}`));
   lines.push(`All-time: ${st.n} trades, net ${money(st.total)}, win rate ${pct(st.winRate)}, PF ${Number.isFinite(st.pf) ? st.pf.toFixed(2) : '∞'}, expectancy ${money(st.expectancy)}, avg win ${money(st.avgWin)}, avg loss ${money(st.avgLoss)}, max DD ${money(st.maxDD)}, avg R ${st.avgR?.toFixed(2) ?? '-'}`);
   lines.push(`Last 30 days: ${last30.n} trades, net ${money(last30.total)}, win rate ${pct(last30.winRate)}, winning days ${pct(last30.dayWinRate)}`);
+  // exact totals so the coach reads figures instead of adding up trades
+  const last7 = stats(inRange(all, addDays(today(), -6), today())); const td = stats(all.filter((t) => t.date === today()));
+  lines.push(`Last 7 days (${addDays(today(), -6)} to ${today()}): ${last7.n} trades, net ${money(last7.total)}, win rate ${pct(last7.winRate)}, avg win ${money(last7.avgWin)}, avg loss ${money(last7.avgLoss)}`);
+  lines.push(`Today (${today()}): ${td.n ? `${td.n} trades, net ${money(td.total)}` : 'no trades yet'}`);
+  if (trades && trades.length) { const fs = stats(decisions(trades)); lines.push(`Selected period (${focus || 'selection'}): ${fs.n} trades, net ${money(fs.total)}, win rate ${pct(fs.winRate)}, PF ${Number.isFinite(fs.pf) ? fs.pf.toFixed(2) : '∞'}, avg win ${money(fs.avgWin)}, avg loss ${money(fs.avgLoss)}, max DD ${money(fs.maxDD)}`); }
+  const days = groupBy(inRange(all, addDays(today(), -29), today()), (t) => t.date).sort((x, y) => x.key.localeCompare(y.key));
+  if (days.length) lines.push('Daily P&L, last 30 days (date: trades, wins/losses, net, accounts): ' + days.map((d) => { const w = d.list.filter((t) => net(t) > 0).length; return `${d.key}: ${d.n}t, ${w}W/${d.n - w}L, ${money(d.net)}, ${[...new Set(d.list.map((t) => accName(t.accountId)))].join('+')}`; }).join('; '));
   const g = (label, fn) => { const rows = groupBy(all, fn).slice(0, 12); if (rows.length) lines.push(`${label}: ` + rows.map((r) => `${r.key} ${money(r.net)} (${r.n}t, ${pct(r.winRate)})`).join('; ')); };
   g('By setup', (t) => t.setup); g('By symbol', (t) => t.symbol); g('By session', (t) => t.session); g('By emotion', (t) => t.emotion);
   g('By mistake', (t) => (t.mistakes || []).filter((x) => x !== 'None')); g('By weekday', (t) => parseISO(t.date).toLocaleDateString('en-US', { weekday: 'short' }));
   g('By side', (t) => t.side); g('By setup grade', (t) => t.grade); g('By entry timeframe', (t) => t.tf); g('By trend alignment', (t) => t.trend); g('By exit behaviour', (t) => t.exitBehavior); g('By outcome detachment', (t) => (t.neutral === true ? 'detached' : t.neutral === false ? 'attached' : undefined)); g('By hold time', (t) => durationBucket(t));
-  const rows = (trades || all.slice(-60));
+  const rows = (trades || all.slice(-120));
   lines.push(`\nTrades (${focus || 'most recent'}):\ndate,time,exit_time,account,symbol,side,qty,entry,exit,stop,net,R,setups,grade,timeframe,trend,session,emotion,exit_behaviour,detachment,mindset_score,mistakes,rules_followed,rating,notes`);
   rows.forEach((t) => lines.push([t.date, t.time, t.exitTime, accName(t.accountId), t.symbol, t.side, t.qty, t.entry, t.exit, t.stop, net(t).toFixed(2), rMultiple(t)?.toFixed(2) ?? '', setupsOf(t).join('+'), t.grade, t.tf, t.trend, t.session, t.emotion, t.exitBehavior, t.neutral === undefined ? '' : t.neutral ? 'detached' : 'attached', edgeScore(t) ?? '', (t.mistakes || []).join('/'), t.followedPlan === false ? 'no' : 'yes', t.rating || '', [t.notePlan, t.noteExec, t.noteLesson, t.notes].filter(Boolean).join(' | ').replace(/\s+/g, ' ').slice(0, 200)].map((v) => String(v ?? '').replace(/,/g, ';')).join(',')));
   const js = S.journal.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10);
