@@ -280,7 +280,20 @@
        "150000": 350
       },
       "consistency": 40,
-      "note": "5 winning days at the size minimum, 40% consistency. Check the buffer, minimum and per-payout cap on TopOne's site. The homepage shows a 4% target, the help centre 6%: check before buying."
+      "note": "5 winning days at the size minimum, 40% consistency, buffer kept in the account (payout from buffer + $500), $500 minimum, capped per payout; from the 2nd payout a 50% progression rule applies. The homepage shows a 4% target, the help centre 6%: check before buying.",
+      "buffer": {
+       "25000": 1500,
+       "50000": 2000,
+       "100000": 3000,
+       "150000": 4500
+      },
+      "min": 500,
+      "max": {
+       "25000": 1000,
+       "50000": 1500,
+       "100000": 2000,
+       "150000": 2500
+      }
      }
     },
     {
@@ -289,7 +302,7 @@
      "billing": "one-time",
      "ddType": "trailing",
      "ddNote": "End-of-day trailing, locks at start + $100",
-     "consistency": null,
+     "consistency": 15,
      "minDays": null,
      "activation": 0,
      "split": 90,
@@ -300,25 +313,29 @@
       {
        "size": 25000,
        "maxLoss": 1000,
-       "price": 218
+       "price": 218,
+       "daily": 500
       },
       {
        "size": 50000,
        "maxLoss": 2000,
-       "price": 398
+       "price": 398,
+       "daily": 1000
       },
       {
        "size": 100000,
        "maxLoss": 4000,
-       "price": 563
+       "price": 563,
+       "daily": 2000
       },
       {
        "size": 150000,
        "maxLoss": 6000,
-       "price": 799
+       "price": 799,
+       "daily": 3000
       }
      ],
-     "note": "Instant funding, no evaluation. Check the soft daily limit and consistency on TopOne's site and set them on the account.",
+     "note": "Instant funding, no evaluation. Daily loss limit is soft (pauses trading for the day).",
      "payout": {
       "min": 250,
       "max": {
@@ -327,7 +344,8 @@
        "100000": 1500,
        "150000": 2000
       },
-      "note": "No minimum days, 5% profit per payout cycle, $250 minimum, capped per payout."
+      "note": "No minimum days, 5% profit per payout cycle, 15% consistency, $250 minimum, capped per payout.",
+      "consistency": 15
      }
     },
     {
@@ -469,16 +487,17 @@
        "fundedDaily": 1750
       }
      ],
-     "note": "No daily loss limit in the evaluation. The Daily payout path adds one when funded.",
+     "note": "No daily loss limit in the evaluation. The Daily payout path adds one when funded. Tradeify's pricing page shows $174/$265/$369 for 50K/100K/150K while other sites still show $165/$259/$359: enter what you paid.",
      "payout": {
       "winDays": 5,
       "maxPct": 50,
       "max": {
-       "50000": 3000,
-       "100000": 4000,
-       "150000": 5000
+       "25000": 1250,
+       "50000": 2500,
+       "100000": 3500,
+       "150000": 4500
       },
-      "note": "Select Flex: every 5 winning days, up to 50% of profit, no funded consistency rule. Select Daily is the alternative."
+      "note": "Select Flex (accounts bought from 1 Sep 2026): every 5 winning days, up to 50% of profit, no funded consistency rule, capped per payout (lower caps with the 50% consistency add-on). Tradeify's page also lists a $250 minimum and a minimum profit per winning day: check them on Tradeify's site. Select Daily is the alternative."
      }
     },
     {
@@ -534,7 +553,7 @@
        "100000": 4000,
        "150000": 5000
       },
-      "note": "5 qualifying days, 35% consistency, minimum balance, capped per payout."
+      "note": "5 qualifying days, 35% consistency, minimum balance. Minimum payout $250/$500/$1,000/$1,500 by size (25K/50K/100K/150K). Caps rise with each payout; the max shown is the top tier (payout 4 onward)."
      }
     }
    ],
@@ -551,7 +570,7 @@
      "name": "Rapid",
      "billing": "monthly",
      "ddType": "trailing",
-     "ddNote": "End-of-day trailing",
+     "ddNote": "End-of-day trailing in the evaluation; intraday trailing when funded",
      "consistency": 50,
      "minDays": 2,
      "activation": 0,
@@ -758,13 +777,19 @@
      "note": "Daily loss limit is soft: it locks you out until the next session.",
      "payout": {
       "consistency": 40,
-      "note": "Profit above the buffer (max loss + $100), 40% consistency per cycle (35% for accounts bought before 28 Nov 2025), $500 minimum, and a minimum cycle profit of $250/$500/$750/$1,000 by size. Sources disagree on the per-payout caps: check them on Lucid's site.",
+      "note": "Profit above the buffer (max loss + $100), 40% consistency per cycle (35% for accounts bought before 28 Nov 2025), $500 minimum, and a minimum cycle profit of $250/$500/$750/$1,000 by size. Caps shown are for the 1st payout; from the 2nd they are $500 higher.",
       "min": 500,
       "buffer": {
        "25000": 1100,
        "50000": 2100,
        "100000": 3100,
        "150000": 4600
+      },
+      "max": {
+       "25000": 1000,
+       "50000": 2000,
+       "100000": 2500,
+       "150000": 3000
       }
      }
     }
@@ -782,7 +807,7 @@
      "name": "Classic",
      "billing": "monthly",
      "ddType": "trailing",
-     "ddNote": "End-of-day trailing (intraday once PRO)",
+     "ddNote": "End-of-day trailing in the Test and PRO+, intraday in PRO",
      "consistency": 50,
      "minDays": 3,
      "activation": 130,
@@ -1100,7 +1125,7 @@
      ],
      "payout": {
       "calDays": 14,
-      "note": "Bi-weekly cycle at 80% (weekly 60%, monthly 100%, on demand 90% with 35% consistency)."
+      "note": "Bi-weekly cycle at 80% (weekly 60%; monthly 100% and on demand 90% with 35% consistency). Sources disagree on the monthly and on-demand cycles: check them on FundingPips' site."
      }
     }
    ],
