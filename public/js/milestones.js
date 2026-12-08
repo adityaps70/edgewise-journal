@@ -2,10 +2,10 @@
 import {
   S, P, $, $$, esc, uid, num, sum, today, fmtDate, money, icon, save, accountMetrics, accName, isLive,
   passStatus, payoutStatus, isChallenge, isFundedAcc, copiersOf, daysBetween, accCost,
-} from './core.js?v=0849ef80';
-import { modal, helpers, payoutModal, accountModal } from './views.js?v=0849ef80';
-import { toast } from './motion.js?v=0849ef80';
-import { firmById, accountFromPlan } from './firms.js?v=0849ef80';
+} from './core.js?v=8b7bfb63';
+import { modal, helpers, payoutModal, accountModal } from './views.js?v=8b7bfb63';
+import { toast } from './motion.js?v=8b7bfb63';
+import { firmById, accountFromPlan } from './firms.js?v=8b7bfb63';
 
 const H = () => helpers.hooks();
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -200,7 +200,7 @@ export function payoutCelebrate(p) {
 // drawdown used up: ask before marking it breached (the firm's numbers can differ from ours)
 export function breachModal(a) {
   const m0 = accountMetrics(a); const cost = accCost(a);
-  const m = modal('Did this account breach?', `<p class="muted" style="margin:0">By your journal, <b>${esc(a.name)}</b> has used its whole ${money(num(a.maxLoss))} drawdown (buffer ${money(m0.buffer)}). If ${esc(a.firm || 'the firm')} closed it, mark it breached so your stats and costs stay right.${cost ? ` It cost you ${money(cost)} in total.` : ''}</p>`,
+  const m = modal('Did this account breach?', `<p class="muted" style="margin:0">By your journal, <b>${esc(a.name)}</b> has used its whole ${money(num(a.maxLoss))} drawdown (max drawdown left: ${money(m0.buffer)}). If ${esc(a.firm || 'the firm')} closed it, mark it breached so your stats and costs stay right.${cost ? ` It cost you ${money(cost)} in total.` : ''}</p>`,
     `<button class="btn" data-act="no">Not breached</button><button class="btn btn--primary" data-act="yes" style="background:var(--bad);color:#fff">Mark breached</button>`, 'modal modal--sm');
   m.on('no', () => { save('account', { ...a, breachSeen: Math.round(m0.buffer) }); m.close(); });
   m.on('yes', () => { save('account', { ...a, status: 'failed', failedDate: today(), breachSeen: Math.round(m0.buffer) }); m.close(); H().refresh(); toast(`${a.name} marked breached. It happens; the next one is a fresh start.`, icon('info'), 4); });
