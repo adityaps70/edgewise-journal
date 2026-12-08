@@ -420,7 +420,9 @@ export function passStatus(a) {
 // Where a funded account stands on its next payout, cycle by cycle (each payout restarts the count).
 export function payoutStatus(a) {
   if (!isFundedAcc(a)) return { applies: false };
-  const hasRules = ['payWinDays', 'payWinMin', 'payConsistency', 'payBuffer', 'payMin', 'payMax', 'payMaxPct', 'payCalDays', 'payTradeDays'].some((k) => num(a[k]));
+  // profit target before a payout: the payout rule if set, otherwise the account's own target (instant / funded accounts)
+  const tgt = a.payTarget !== undefined && a.payTarget !== '' ? num(a.payTarget) : num(a.target);
+  const hasRules = !!tgt || ['payWinDays', 'payWinMin', 'payConsistency', 'payBuffer', 'payMin', 'payMax', 'payMaxPct', 'payCalDays', 'payTradeDays'].some((k) => num(a[k]));
   const m = accountMetrics(a);
   const pays = S.payout.filter((p) => p.accountId === a.id && p.status !== 'rejected').sort((x, y) => (x.reqDate || '').localeCompare(y.reqDate || ''));
   const last = pays[pays.length - 1];
@@ -431,6 +433,7 @@ export function payoutStatus(a) {
   const winMin = num(a.payWinMin); const winDays = dates.filter((d) => (winMin ? days[d] >= winMin : days[d] > 0)).length;
   const profitLeft = m.pnl - m.withdrawn; // profit still in the account
   const checks = []; const todo = [];
+  if (tgt) { const prof = last ? cycleProfit : profitLeft; const ok = prof >= tgt; checks.push({ key: 'tgt', ok, label: `Profit target ${fmtM(tgt)}${last ? ' this cycle' : ''}`, have: fmtM(prof), need: fmtM(tgt) }); if (!ok) todo.push(`${fmtM(tgt - prof)} more profit to reach the ${fmtM(tgt)} target`); }
   const need = num(a.payWinDays);
   if (need) { const ok = winDays >= need; checks.push({ key: 'win', ok, label: winMin ? `Winning days of ${fmtM(winMin)}+` : 'Profitable days', have: winDays, need }); if (!ok) todo.push(`${need - winDays} more ${winMin ? `day${need - winDays === 1 ? '' : 's'} of ${fmtM(winMin)}+` : `profitable day${need - winDays === 1 ? '' : 's'}`}`); }
   const td = num(a.payTradeDays); if (td) { const ok = dates.length >= td; checks.push({ key: 'td', ok, label: 'Trading days this cycle', have: dates.length, need: td }); if (!ok) todo.push(`${td - dates.length} more trading day${td - dates.length === 1 ? '' : 's'}`); }
@@ -443,8 +446,8 @@ export function payoutStatus(a) {
   if (num(a.payMax)) avail = Math.min(avail, num(a.payMax));
   avail = Math.max(0, Math.floor(avail));
   if (buf) { const ok = profitLeft > buf; checks.push({ key: 'buf', ok, label: `Profit above the ${fmtM(buf)} buffer`, have: fmtM(profitLeft), need: fmtM(buf) }); if (!ok) todo.push(`${fmtM(buf - profitLeft + (num(a.payMin) || 1))} more profit to clear the buffer`); }
-  const pmin = num(a.payMin) || 1; const okAmt = avail >= pmin; checks.push({ key: 'amt', ok: okAmt, label: num(a.payMin) ? `Requestable now (min ${fmtM(num(a.payMin))})` : 'Requestable now', have: fmtM(avail), need: fmtM(pmin) });
-  if (!okAmt && !todo.some((x) => x.includes('buffer'))) todo.push(`${fmtM(pmin - avail)} more profit`);
+  const pmin = num(a.payMin) || 1; const okAmt = avail >= pmin; const othersOk = checks.every((c) => c.ok); checks.push({ key: 'amt', ok: okAmt && othersOk, raw: okAmt, label: num(a.payMin) ? `Payout size (min ${fmtM(num(a.payMin))}${num(a.payMax) ? `, max ${fmtM(num(a.payMax))}` : ''})` : 'Payout size', have: fmtM(avail), need: fmtM(pmin) });
+  if (!okAmt && !todo.some((x) => x.includes('buffer') || x.includes('target'))) todo.push(`${fmtM(pmin - avail)} more profit`);
   const maxCount = num(a.payMaxCount); const countLeft = maxCount ? maxCount - pays.length : null;
   const eligible = hasRules ? checks.every((c) => c.ok) && (countLeft === null || countLeft > 0) : profitLeft > 0;
   return { applies: true, hasRules, eligible, checks, todo, amount: avail, cycleStart: start, cycleProfit, winDays, tradingDays: dates.length, payoutsTaken: pays.filter((p) => p.status === 'credited').length, pending: pays.filter((p) => p.status === 'requested'), countLeft, profitLeft, split: num(a.split) || 0 };
@@ -509,6 +512,7 @@ export function aiContext({ trades, focus } = {}) {
     const x = accountMetrics(a);
     lines.push(`Account ${a.name} [${a.firm || 'own'} ${a.type} ${a.size ? money(a.size) : ''}${a.ddType ? ', ' + a.ddType + ' drawdown' : ''}${num(a.dailyLimit) ? ', firm daily limit ' + money(a.dailyLimit) : ''}${num(a.personalDaily) ? ', trader\'s own daily stop ' + money(a.personalDaily) : ''}${num(a.consistency) ? ', ' + a.consistency + '% consistency rule' : ''}] status ${a.status}; P&L ${money(x.pnl)}${x.target ? `, target ${money(x.target)} (${pct(x.progress)})` : ''}${x.buffer !== null ? `, drawdown buffer left ${money(x.buffer)}` : ''}${x.dailyLeft !== null ? `, daily loss left ${money(x.dailyLeft)}` : ''}; cost ${money(a.cost || 0)}; trading days ${x.tradingDays}${a.minDays ? '/' + a.minDays : ''}`);
   });
+  S.account.filter(isFundedAcc).forEach((a) => { const ps = payoutStatus(a); if (!ps.hasRules) { lines.push(`Payout status ${a.name}: no payout rules entered, so eligibility is unknown; don't say a payout can be taken.`); return; } lines.push(`Payout status ${a.name}: ${ps.pending.length ? 'a payout request is pending' : ps.eligible ? `ELIGIBLE now, about ${money(ps.amount)} can be requested` : `NOT eligible yet; still needed: ${ps.todo.join('; ')}`}. Checks: ${ps.checks.map((c) => `${c.label} ${c.have}${(c.raw ?? c.ok) ? ' ok' : ' not met'}`).join(', ')}.`); });
   S.payout.forEach((p2) => lines.push(`Payout ${accName(p2.accountId)} ${money(p2.amount || p2.estimate)} status ${p2.status} req ${p2.reqDate || '-'} credited ${p2.creditDate || '-'}`));
   lines.push(`All-time: ${st.n} trades, net ${money(st.total)}, win rate ${pct(st.winRate)}, PF ${Number.isFinite(st.pf) ? st.pf.toFixed(2) : '∞'}, expectancy ${money(st.expectancy)}, avg win ${money(st.avgWin)}, avg loss ${money(st.avgLoss)}, max DD ${money(st.maxDD)}, avg R ${st.avgR?.toFixed(2) ?? '-'}`);
   lines.push(`Last 30 days: ${last30.n} trades, net ${money(last30.total)}, win rate ${pct(last30.winRate)}, winning days ${pct(last30.dayWinRate)}`);

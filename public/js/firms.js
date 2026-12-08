@@ -1,6 +1,6 @@
 // Prop firm catalog + picker. Rules live in data/firms.json so they can be updated without touching code.
-import { $, $$, esc, uid, num, today, money, short, icon, S, P } from './core.js?v=b815dab1';
-import { slider } from './ui.js?v=b815dab1';
+import { $, $$, esc, uid, num, today, money, short, icon, S, P } from './core.js?v=ed1354e7';
+import { slider } from './ui.js?v=ed1354e7';
 
 let CAT = null;
 export async function loadFirms() {
@@ -48,7 +48,7 @@ const bySize = (v, size) => (v && typeof v === 'object' ? v[String(size)] ?? '' 
 export function payoutRules(program, size, maxLoss) {
   const r = program?.payout; if (!r) return {};
   return {
-    payWinDays: r.winDays || '', payWinMin: bySize(r.winMin, size), payConsistency: r.consistency || '', payBuffer: r.buffer === 'maxLoss' ? maxLoss : bySize(r.buffer, size),
+    payTarget: bySize(r.target, size), payWinDays: r.winDays || '', payWinMin: bySize(r.winMin, size), payConsistency: r.consistency || '', payBuffer: r.buffer === 'maxLoss' ? maxLoss : bySize(r.buffer, size),
     payMin: r.min || '', payMax: bySize(r.max, size), payMaxPct: r.maxPct || '', payCalDays: r.calDays || '', payTradeDays: r.tradeDays || '', payMaxCount: r.payouts || '', payNote: r.note || '',
   };
 }
@@ -151,7 +151,7 @@ export function mountPicker(box, state) {
     $$('[data-rm]', box).forEach((b) => (b.onclick = () => { state.accounts.splice(+b.dataset.rm, 1); draw(); state.onChange?.(); }));
   };
   // user-added firm or plan: saved once, then it's in the list like any other
-  const addMissing = (firm) => import('./views.js?v=b815dab1').then((V) => V.planModal({ firm, size: sel?.size || 50000, onSave: ({ firmId, programId, size }) => {
+  const addMissing = (firm) => import('./views.js?v=ed1354e7').then((V) => V.planModal({ firm, size: sel?.size || 50000, onSave: ({ firmId, programId, size }) => {
     shown = shownF(); const f = firmById(firmId); const p = f.programs.find((x) => x.id === programId);
     sel = { firm: f, program: p, size, stage: firstStage(p, 'challenge'), qty: 1 }; draw(); anim();
   } }));

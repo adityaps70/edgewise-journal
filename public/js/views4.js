@@ -2,11 +2,11 @@
 import {
   S, P, $, $$, esc, uid, num, sum, clamp, today, addDays, fmtDate, fmtDay, money, pct, tone, net, icon, API, save, saveProfile, pointValue, setupsOf, tradesLeft,
   copiersOf, copyRatio, ratioFor, copyOfTrade, isLive,
-} from './core.js?v=b815dab1';
-import { equityChart } from './charts.js?v=b815dab1';
-import { helpers, modal, confirmBox, tradeList } from './views.js?v=b815dab1';
-import { toast, shake } from './motion.js?v=b815dab1';
-import * as IM from './importers.js?v=b815dab1';
+} from './core.js?v=ed1354e7';
+import { equityChart } from './charts.js?v=ed1354e7';
+import { helpers, modal, confirmBox, tradeList } from './views.js?v=ed1354e7';
+import { toast, shake } from './motion.js?v=ed1354e7';
+import * as IM from './importers.js?v=ed1354e7';
 
 const card = (...a) => helpers.card(...a); const phead = (...a) => helpers.phead(...a); const after = (...a) => helpers.after(...a);
 const field = (...a) => helpers.field(...a); const inp = (...a) => helpers.inp(...a); const optionList = (...a) => helpers.optionList(...a); const formData = (...a) => helpers.formData(...a);

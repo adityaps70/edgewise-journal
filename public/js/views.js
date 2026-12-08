@@ -7,14 +7,14 @@ import {
   copiersOf, copyRatio, copyLeader, ratioFor, saveWithCopies, copySiblings, syncCopies, copyOfTrade as copyOfTradeX,
   FT, exitStats, passForecast, autoTags, runAgents, tagList, accCost, COST_FIELDS, TIMEFRAMES, EXIT_BEHAVIOR, edgeScore, zoneOf, durationMin, durationBucket, setupsOf, severeCombo, lateLoss, mastery, HOT,
   goalIdea, tradesLeft, passStatus, payoutStatus,
-} from './core.js?v=b815dab1';
-import { enterPage, animateData, segInit, segSelect, openModal, closeModal, toast, flash, pop, shake, wobble, cardStack, countUp } from './motion.js?v=b815dab1';
-import { equityChart, tubes, hbars, bindTips, drill as drillStore, radar, reg } from './charts.js?v=b815dab1';
+} from './core.js?v=ed1354e7';
+import { enterPage, animateData, segInit, segSelect, openModal, closeModal, toast, flash, pop, shake, wobble, cardStack, countUp } from './motion.js?v=ed1354e7';
+import { equityChart, tubes, hbars, bindTips, drill as drillStore, radar, reg } from './charts.js?v=ed1354e7';
 const drillMap = () => drillStore;
-import { slider, setSlider, liveRate, fxAgo, soundOn, setSound, refreshDate } from './ui.js?v=b815dab1';
-import * as MS from './milestones.js?v=b815dab1';
-import * as V3m from './views3.js?v=b815dab1';
-import { catalog, firmById, planRules, defaultDaily, dailyCap, STAGE_LABEL, mono, firstStage, isInstant } from './firms.js?v=b815dab1';
+import { slider, setSlider, liveRate, fxAgo, soundOn, setSound, refreshDate } from './ui.js?v=ed1354e7';
+import * as MS from './milestones.js?v=ed1354e7';
+import * as V3m from './views3.js?v=ed1354e7';
+import { catalog, firmById, planRules, defaultDaily, dailyCap, STAGE_LABEL, mono, firstStage, isInstant } from './firms.js?v=ed1354e7';
 
 let H = { go: () => {}, refresh: () => {}, rerenderShell: () => {} };
 export const setHooks = (h) => (H = h);
@@ -161,7 +161,7 @@ export function overview(el) {
   el.querySelector('[data-act="log"]').onclick = () => tradeModal(); { const b = el.querySelector('[data-act="shot"]'); if (b) b.onclick = () => tradeModal(null, {}, { shot: true }); }
   el.querySelector('[data-act="review"]').onclick = () => H.go('coach', { run: 'week' });
   el.querySelector('[data-act="hide"]').onclick = (e) => { el.classList.toggle('is-masked'); wobble(e.currentTarget); };
-  import('./views3.js?v=b815dab1').then((V3) => V3.weeklyDigest($('#digest', el)));
+  import('./views3.js?v=ed1354e7').then((V3) => V3.weeklyDigest($('#digest', el)));
   const ins = el.querySelector('[data-act="insight"]');
   if (ins) ins.onclick = async () => {
     const box = $('#insight', el); box.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; wobble(ins);
@@ -281,7 +281,7 @@ export function trades(el) {
   $('#fOut', el).onchange = (e) => { TF.outcome = e.target.value; draw(); };
   $('#fQ', el).oninput = (e) => { TF.q = e.target.value; draw(); };
   el.querySelector('[data-act="log"]').onclick = () => tradeModal(); { const b = el.querySelector('[data-act="shot"]'); if (b) b.onclick = () => tradeModal(null, {}, { shot: true }); }
-  el.querySelector('[data-act="csv"]').onclick = () => import('./views4.js?v=b815dab1').then((V4) => V4.importModal());
+  el.querySelector('[data-act="csv"]').onclick = () => import('./views4.js?v=ed1354e7').then((V4) => V4.importModal());
   draw(); after(el);
 }
 
@@ -395,7 +395,7 @@ export function tradeModal(t0, preset = {}, opts = {}) {
   m.el.addEventListener('click', () => setTimeout(mScore));
   const durHint = () => { const f = formData(m.el); const d = durationMin({ date: f.date, time: f.time, exitTime: f.exitTime }); $('#durHint', m.el).textContent = d !== null ? `held ${d < 60 ? Math.round(d) + ' min' : (d / 60).toFixed(1) + ' h'}` : ''; };
   m.el.addEventListener('input', durHint); durHint(); setTimeout(mScore);
-  $$('#tTabs button', m.el).forEach((b) => b.onclick = () => { $$('#tTabs button', m.el).forEach((x) => x.classList.toggle('is-on', x === b)); $$('[data-pane]', m.el).forEach((p) => (p.hidden = p.dataset.pane !== b.dataset.tab)); const pane = $(`[data-pane="${b.dataset.tab}"]`, m.el); if (b.dataset.tab === 'e') { read(); import('./views4.js?v=b815dab1').then((V4) => V4.replay($('#replayBox', m.el), { ...t }, { onExcursion: ({ mae, mfe }) => { $('[name="mae"]', m.el).value = mae; $('[name="mfe"]', m.el).value = mfe; } })); } if (window.gsap) window.gsap.fromTo(pane, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }); });
+  $$('#tTabs button', m.el).forEach((b) => b.onclick = () => { $$('#tTabs button', m.el).forEach((x) => x.classList.toggle('is-on', x === b)); $$('[data-pane]', m.el).forEach((p) => (p.hidden = p.dataset.pane !== b.dataset.tab)); const pane = $(`[data-pane="${b.dataset.tab}"]`, m.el); if (b.dataset.tab === 'e') { read(); import('./views4.js?v=ed1354e7').then((V4) => V4.replay($('#replayBox', m.el), { ...t }, { onExcursion: ({ mae, mfe }) => { $('[name="mae"]', m.el).value = mae; $('[name="mfe"]', m.el).value = mfe; } })); } if (window.gsap) window.gsap.fromTo(pane, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }); });
   const gHint = () => { const g = $('#gradeC .is-on', m.el)?.dataset.v; const bg = P().risk?.byGrade; $('#gradeHint', m.el).textContent = g && bg && num(bg[g]) ? `your ${g} risk: ${money(bg[g])}` : g ? '' : 'A+ high conviction · B normal · C low probability'; };
   $$('#gradeC .chip', m.el).forEach((c) => c.onclick = () => { const on = c.classList.contains('is-on'); $$('#gradeC .chip', m.el).forEach((x) => x.classList.remove('is-on')); if (!on) c.classList.add('is-on'); pop(c); gHint(); hint(); });
   gHint();
@@ -737,7 +737,7 @@ export function accountModal(a0) {
     <div class="full costs"><span class="costs__t">${icon('payouts')}What this account cost you <em>(${esc(cur())})</em></span><div class="costs__grid">${COST_FIELDS.map(([k, l]) => field(l, inp(k, a[k], 'type="number" step="any" placeholder="0"'))).join('')}</div></div>
     <div class="full costs"><span class="costs__t">${icon('copy')}Copy trading</span><div class="grid g-2" style="gap:12px">${field('Copies trades from', `<select class="in" name="copyOf"><option value="">Nothing, I trade it on its own</option>${optionList(S.account.filter((x) => x.id !== a.id && x.copyOf !== a.id).map((x) => [x.id, x.name]), a.copyOf || '')}</select>`, '', 'trades logged or imported there are added here too')}${field('Copy size', inp('copyRatio', a.copyRatio || 1, 'type="number" step="0.05" min="0.05" inputmode="decimal"'), '', '×1 same size, ×0.5 half, ×2 double')}</div></div>
     <details class="full costs payrules" ${a.status === 'funded' || a.type === 'funded' ? 'open' : ''}><summary class="costs__t">${icon('payouts')}Payout rules <em>(funded accounts · filled from the firm, all editable)</em></summary>
-      <div class="costs__grid">${[['payWinDays', 'Qualifying days per payout', 'e.g. 5'], ['payWinMin', 'Min profit for a qualifying day', 'e.g. 150'], ['payTradeDays', 'Min trading days per cycle', ''], ['payConsistency', 'Consistency (best day max %)', 'e.g. 40'], ['payBuffer', 'Buffer to keep in the account', 'profit kept'], ['payMin', 'Minimum payout', ''], ['payMax', 'Maximum per payout', ''], ['payMaxPct', 'Max % of profit per payout', 'e.g. 50'], ['payCalDays', 'Days between payouts', 'e.g. 14'], ['payMaxCount', 'Payouts allowed (then closes)', '']].map(([k, l, ph]) => field(l, inp(k, a[k], `type="number" step="any" placeholder="${ph || '—'}"`))).join('')}</div>
+      <div class="costs__grid">${[['payTarget', 'Profit target for payout', num(a.target) && (a.status === 'funded' || a.type === 'funded') ? 'uses target ' + money(num(a.target)) : 'e.g. 3000'], ['payWinDays', 'Qualifying days per payout', 'e.g. 5'], ['payWinMin', 'Min profit for a qualifying day', 'e.g. 150'], ['payTradeDays', 'Min trading days per cycle', ''], ['payConsistency', 'Consistency (best day max %)', 'e.g. 40'], ['payBuffer', 'Buffer to keep in the account', 'profit kept'], ['payMin', 'Minimum payout', ''], ['payMax', 'Maximum per payout', ''], ['payMaxPct', 'Max % of profit per payout', 'e.g. 50'], ['payCalDays', 'Days between payouts', 'e.g. 14'], ['payMaxCount', 'Payouts allowed (then closes)', '']].map(([k, l, ph]) => field(l, inp(k, a[k], `type="number" step="any" placeholder="${ph || '—'}"`))).join('')}</div>
       ${field('Payout note', inp('payNote', a.payNote, 'placeholder="anything the firm adds, e.g. Safety Net"'), 'full')}
       ${field('Funded on', inp('fundedDate', a.fundedDate, 'type="date"'), 'half', 'the payout count starts here')}</details>
     ${field('P&amp;L before journaling', inp('startPnl', a.startPnl, 'type="number" step="any" placeholder="0"'), '', 'e.g. −1000 if already down')}${field('Days already traded', inp('startDays', a.startDays, 'type="number" placeholder="0"'))}
@@ -755,7 +755,7 @@ export function accountModal(a0) {
     a.firmId = f.id; a.programId = p.id; a.stage = stage; a.rulesFrom = p.custom ? `${f.name} ${p.name}, added by you` : `${f.name} ${p.name}, catalog ${catalog().verified}`;
     setSlider(sl('size'), r.size); setSlider(sl('target'), num(r.target)); setSlider(sl('maxLoss'), num(r.maxLoss)); setSlider(sl('dailyLimit'), num(r.dailyLimit)); setSlider(sl('minDays'), num(r.minDays)); setSlider(sl('consistency'), num(r.consistency));
     $('[name=ddType]', m.el).value = r.ddType; $('[name=firm]', m.el).value = f.name;
-    ['payWinDays','payWinMin','payConsistency','payBuffer','payMin','payMax','payMaxPct','payCalDays','payTradeDays','payMaxCount'].concat(['payNote']).forEach((kk) => { const i = $(`[name=${kk}]`, m.el); if (i) i.value = r[kk] ?? ''; }); if (stage === 'funded') $('.payrules', m.el).open = true;
+    ['payTarget','payWinDays','payWinMin','payConsistency','payBuffer','payMin','payMax','payMaxPct','payCalDays','payTradeDays','payMaxCount'].concat(['payNote']).forEach((kk) => { const i = $(`[name=${kk}]`, m.el); if (i) i.value = r[kk] ?? ''; }); if (stage === 'funded') $('.payrules', m.el).open = true;
     if (!$('[name=name]', m.el).value.trim()) $('[name=name]', m.el).value = `${f.name.split(' ')[0]} ${Math.round(size / 1000)}K ${p.name}`;
     { const ci = $('[name=cost]', m.el); if (ci) ci.placeholder = r.cost ? `List ${r.cost} · enter what you paid` : 'What you paid'; } // list price is only a hint: coupons change it
     $('[name=status]', m.el).value = stage === 'funded' ? 'funded' : $('[name=status]', m.el).value === 'funded' ? 'active' : $('[name=status]', m.el).value;
@@ -791,7 +791,7 @@ export function accountModal(a0) {
     const f = formData(m.el); if (!f.name.trim()) { shake($('[name=name]', m.el)); return; }
     ['size', 'cost', 'resetCost', 'activationFee', 'subscriptionFees', 'platformFees', 'otherFees', 'target', 'maxLoss', 'dailyLimit', 'personalDaily', 'minDays', 'consistency', 'startPnl', 'startDays'].forEach((kk) => (f[kk] = f[kk] === '' || f[kk] === undefined ? '' : num(f[kk])));
     ['target', 'dailyLimit', 'minDays', 'consistency', 'maxLoss'].forEach((kk) => { if (f[kk] === 0) f[kk] = ''; });
-    ['payWinDays','payWinMin','payConsistency','payBuffer','payMin','payMax','payMaxPct','payCalDays','payTradeDays','payMaxCount'].forEach((kk) => (f[kk] = f[kk] === '' || f[kk] === undefined || num(f[kk]) === 0 ? '' : num(f[kk])));
+    ['payTarget','payWinDays','payWinMin','payConsistency','payBuffer','payMin','payMax','payMaxPct','payCalDays','payTradeDays','payMaxCount'].forEach((kk) => (f[kk] = f[kk] === '' || f[kk] === undefined || num(f[kk]) === 0 ? '' : num(f[kk])));
     if (f.status === 'passed' && !a.passedDate) f.passedDate = today(); if (f.status === 'failed' && !a.failedDate) f.failedDate = today();
     f.type = f.status === 'funded' ? 'funded' : !f.firm ? 'personal' : 'challenge';
     if (f.status === 'funded') a.stage = 'funded';
@@ -1216,12 +1216,12 @@ export function settings(el) {
   $('#sMkSave', el).onclick = () => { const pv = {}; ($('[name=pv]', el).value || '').split(',').forEach((s) => { const [k, v] = s.split('='); if (k && v) pv[k.trim().toUpperCase()] = num(v); }); saveProfile({ ...P(), markets: $$('#sMk .is-on', el).map((c) => c.dataset.v), instruments: $('[name=inst]', el).value.split(',').map((s) => s.trim().toUpperCase()).filter(Boolean), pointValues: pv }); toast('Saved', icon('check')); };
   segBind(el, '#sTheme', (v) => { const b = $('#sTheme .is-on', el).getBoundingClientRect(); window.__switchTheme(v, b.left + b.width / 2, b.top + b.height / 2); });
   $('#sFrost', el).oninput = (e) => { document.documentElement.style.setProperty('--frost', e.target.value); try { localStorage.setItem('ew_frost', e.target.value); } catch (er) {} };
-  { const up = $('#upgPreview', el); if (up) up.onclick = () => import('./plan.js?v=b815dab1').then((m) => m.upgradeModal()); }
-  { const pm = $('#proMore', el); if (pm) pm.onclick = () => import('./plan.js?v=b815dab1').then((m) => m.checkout(pm)); }
-  { const pu = $('#planUse', el); if (pu) import('./plan.js?v=b815dab1').then((m) => { pu.innerHTML = m.usageHTML(false) + `<p class="muted" style="margin:10px 0 0;font-size:var(--fs-sm)">Pro is ${m.priceTxt()}/month: unlimited trades and imports, AI coach 60 requests a day, screenshot logging, replay and AI backtests.</p>`; m.bindUsage(pu); }); }
-  { const pv = $('#petPv', el); if (pv) import('./pet.js?v=b815dab1').then((m) => (pv.innerHTML = m.petPreview('pip'))); }
-  $('#sPet', el).onclick = (e) => { const on = e.currentTarget.classList.toggle('is-on'); $('#petMoveRow', el).style.display = on ? '' : 'none'; import('./pet.js?v=b815dab1').then((m) => m.setPet(on)); };
-  segBind(el, '#sPetMove', (v) => import('./pet.js?v=b815dab1').then((m) => m.setFollow(v === 'follow')));
+  { const up = $('#upgPreview', el); if (up) up.onclick = () => import('./plan.js?v=ed1354e7').then((m) => m.upgradeModal()); }
+  { const pm = $('#proMore', el); if (pm) pm.onclick = () => import('./plan.js?v=ed1354e7').then((m) => m.checkout(pm)); }
+  { const pu = $('#planUse', el); if (pu) import('./plan.js?v=ed1354e7').then((m) => { pu.innerHTML = m.usageHTML(false) + `<p class="muted" style="margin:10px 0 0;font-size:var(--fs-sm)">Pro is ${m.priceTxt()}/month: unlimited trades and imports, AI coach 60 requests a day, screenshot logging, replay and AI backtests.</p>`; m.bindUsage(pu); }); }
+  { const pv = $('#petPv', el); if (pv) import('./pet.js?v=ed1354e7').then((m) => (pv.innerHTML = m.petPreview('pip'))); }
+  $('#sPet', el).onclick = (e) => { const on = e.currentTarget.classList.toggle('is-on'); $('#petMoveRow', el).style.display = on ? '' : 'none'; import('./pet.js?v=ed1354e7').then((m) => m.setPet(on)); };
+  segBind(el, '#sPetMove', (v) => import('./pet.js?v=ed1354e7').then((m) => m.setFollow(v === 'follow')));
   $('#sSnd', el).onclick = (e) => { const on = e.currentTarget.classList.toggle('is-on'); setSound(on); };
   $('#sRM', el).onclick = (e) => { e.currentTarget.classList.toggle('is-on'); try { localStorage.setItem('ew_rm', e.currentTarget.classList.contains('is-on') ? '1' : '0'); } catch (er) {} toast('Reload to apply', icon('info')); };
   $('#sExp', el).onclick = () => { const o = { exportedAt: new Date().toISOString(), profile: S.profile }; ['account', 'trade', 'payout', 'plan', 'journal', 'setup', 'rule'].forEach((k) => (o[k] = S[k])); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 2)], { type: 'application/json' })); a.download = `smarttrade-${today()}.json`; a.click(); };
