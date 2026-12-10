@@ -74,7 +74,7 @@
      "consistency": null,
      "minDays": 1,
      "activation": 0,
-     "split": 90,
+     "split": 100,
      "stages": [
       "challenge",
       "funded"
@@ -101,7 +101,7 @@
       {
        "size": 150000,
        "target": 9000,
-       "maxLoss": 4500,
+       "maxLoss": 4000,
        "price": 219
       }
      ],
@@ -110,7 +110,25 @@
       "consistency": 50,
       "min": 500,
       "payouts": 6,
-      "note": "5 qualifying days, 50% consistency, $500 minimum, 6 payouts per PA, balance above the Safety Net. Set the daily minimum for a qualifying day from Apex's table. Apex 4.0 may have changed the 150K max loss, split, activation fees and per-payout caps: check on Apex's site."
+      "note": "5 qualifying days at the size minimum, 50% consistency, balance above the Safety Net (start + max loss + $100) plus the $500 minimum, 6 payouts per PA, 100% split. Caps shown are for the 1st payout; they rise with each payout (top caps $1,000/$3,000/$4,000/$5,000 by size). Activation fee: sources disagree, enter what you paid.",
+      "winMin": {
+       "25000": 100,
+       "50000": 250,
+       "100000": 300,
+       "150000": 350
+      },
+      "buffer": {
+       "25000": 1100,
+       "50000": 2100,
+       "100000": 3100,
+       "150000": 4100
+      },
+      "max": {
+       "25000": 1000,
+       "50000": 1500,
+       "100000": 2000,
+       "150000": 2500
+      }
      }
     },
     {
@@ -122,7 +140,7 @@
      "consistency": null,
      "minDays": 1,
      "activation": 0,
-     "split": 90,
+     "split": 100,
      "stages": [
       "challenge",
       "funded"
@@ -149,7 +167,7 @@
       {
        "size": 150000,
        "target": 9000,
-       "maxLoss": 4500,
+       "maxLoss": 4000,
        "price": 189
       }
      ],
@@ -158,7 +176,7 @@
       "consistency": 50,
       "min": 500,
       "payouts": 6,
-      "note": "5 qualifying days, 50% consistency, $500 minimum, 6 payouts per PA, balance above the Safety Net. Apex 4.0 may have changed the 150K max loss, split, activation fees and per-payout caps: check on Apex's site."
+      "note": "5 qualifying days, 50% consistency, $500 minimum, 6 payouts per PA, balance above the Safety Net, 100% split. Check the minimum per qualifying day and the per-payout caps on Apex's site. Activation fee: sources disagree, enter what you paid."
      }
     }
    ],
@@ -469,25 +487,25 @@
        "size": 50000,
        "target": 3000,
        "maxLoss": 2000,
-       "price": 165,
+       "price": 174,
        "fundedDaily": 1000
       },
       {
        "size": 100000,
        "target": 6000,
        "maxLoss": 3000,
-       "price": 259,
+       "price": 265,
        "fundedDaily": 1250
       },
       {
        "size": 150000,
        "target": 9000,
        "maxLoss": 4500,
-       "price": 359,
+       "price": 369,
        "fundedDaily": 1750
       }
      ],
-     "note": "No daily loss limit in the evaluation. The Daily payout path adds one when funded. Tradeify's pricing page shows $174/$265/$369 for 50K/100K/150K while other sites still show $165/$259/$359: enter what you paid.",
+     "note": "No daily loss limit in the evaluation. The Daily payout path adds one when funded.",
      "payout": {
       "winDays": 5,
       "maxPct": 50,
@@ -497,7 +515,14 @@
        "100000": 3500,
        "150000": 4500
       },
-      "note": "Select Flex (accounts bought from 1 Sep 2026): every 5 winning days, up to 50% of profit, no funded consistency rule, capped per payout (lower caps with the 50% consistency add-on). Tradeify's page also lists a $250 minimum and a minimum profit per winning day: check them on Tradeify's site. Select Daily is the alternative."
+      "note": "Select Flex (accounts bought from 1 Sep 2026): every 5 winning days at the size minimum, up to 50% of profit, $250 minimum, no funded consistency rule, capped per payout (2,000/3,000/4,000 for 50K-150K with the 50% consistency add-on). Select Daily is the alternative.",
+      "min": 250,
+      "winMin": {
+       "25000": 100,
+       "50000": 150,
+       "100000": 200,
+       "150000": 250
+      }
      }
     },
     {
@@ -527,21 +552,21 @@
        "target": 3000,
        "maxLoss": 2000,
        "daily": 1250,
-       "price": 139
+       "price": 145
       },
       {
        "size": 100000,
        "target": 6000,
        "maxLoss": 3500,
        "daily": 2500,
-       "price": 249
+       "price": 255
       },
       {
        "size": 150000,
        "target": 9000,
        "maxLoss": 5000,
        "daily": 3750,
-       "price": 359
+       "price": 369
       }
      ],
      "note": "Daily loss limit is a soft breach: trading pauses for the day.",
@@ -549,11 +574,24 @@
       "winDays": 5,
       "consistency": 35,
       "max": {
+       "25000": 1000,
        "50000": 3000,
        "100000": 4000,
        "150000": 5000
       },
-      "note": "5 qualifying days, 35% consistency, minimum balance. Minimum payout $250/$500/$1,000/$1,500 by size (25K/50K/100K/150K). Caps rise with each payout; the max shown is the top tier (payout 4 onward)."
+      "note": "5 qualifying days at the size minimum, 35% consistency, minimum balance to request (start + buffer). Minimum payout $250/$500/$1,000/$1,500 by size (25K/50K/100K/150K): enter it on the account. Caps rise with each payout; the max shown is the top tier (payout 4 onward); 25K is $1,000 at every tier.",
+      "winMin": {
+       "25000": 100,
+       "50000": 150,
+       "100000": 200,
+       "150000": 250
+      },
+      "buffer": {
+       "25000": 1500,
+       "50000": 3000,
+       "100000": 4500,
+       "150000": 6500
+      }
      }
     }
    ],
@@ -568,7 +606,7 @@
     {
      "id": "rapid",
      "name": "Rapid",
-     "billing": "monthly",
+     "billing": "one-time",
      "ddType": "trailing",
      "ddNote": "End-of-day trailing in the evaluation; intraday trailing when funded",
      "consistency": 50,
@@ -620,7 +658,7 @@
     {
      "id": "pro",
      "name": "Pro",
-     "billing": "monthly",
+     "billing": "one-time",
      "ddType": "trailing",
      "ddNote": "End-of-day trailing",
      "consistency": 50,
@@ -727,7 +765,8 @@
        "100000": 2500,
        "150000": 3000
       },
-      "note": "5 profitable days at the size minimum, net positive cycle, up to 50% of profit, $500 minimum, no buffer or consistency."
+      "note": "5 profitable days at the size minimum, net positive cycle, up to 50% of profit, $500 minimum, no buffer or consistency. Up to 5 payouts, then the account moves to live.",
+      "payouts": 5
      },
      "note": "Evaluation consistency is 40% by default (50% is a paid add-on that allows passing in 2 days). Daily loss limit is optional at checkout."
     },
@@ -1125,7 +1164,7 @@
      ],
      "payout": {
       "calDays": 14,
-      "note": "Bi-weekly cycle at 80% (weekly 60%; monthly 100% and on demand 90% with 35% consistency). Sources disagree on the monthly and on-demand cycles: check them on FundingPips' site."
+      "note": "Bi-weekly cycle at 80% (weekly 60%). Newer reviews say on-demand is now 100% with 35% consistency and monthly is only for older accounts; older reviews say monthly 100% and on-demand 90%. Check the cycles on FundingPips' site."
      }
     }
    ],
