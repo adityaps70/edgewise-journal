@@ -1,6 +1,6 @@
 // Trade importers: platform exports (CSV / XLSX / HTML), fill pairing (FIFO), and conversion of synced data.
 // Every importer returns either round-trip trades or fills; fills are paired into trades here.
-import { S, P, API, saveProfile, iso, num, calcPnl, pointValue, sessionFromTime, net } from './core.js?v=7d9229f3';
+import { S, P, API, saveProfile, iso, num, calcPnl, pointValue, sessionFromTime, net } from './core.js?v=312f08a4';
 
 // ------------------------------------------------------------------ reading files
 export function parseDelimited(text) {

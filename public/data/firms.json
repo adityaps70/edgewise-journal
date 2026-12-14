@@ -84,25 +84,29 @@
        "size": 25000,
        "target": 1500,
        "maxLoss": 1000,
-       "price": 49
+       "price": 49,
+       "daily": 500
       },
       {
        "size": 50000,
        "target": 3000,
        "maxLoss": 2000,
-       "price": 59
+       "price": 59,
+       "daily": 1000
       },
       {
        "size": 100000,
        "target": 6000,
        "maxLoss": 3000,
-       "price": 119
+       "price": 119,
+       "daily": 1500
       },
       {
        "size": 150000,
        "target": 9000,
        "maxLoss": 4000,
-       "price": 219
+       "price": 219,
+       "daily": 2000
       }
      ],
      "payout": {
@@ -110,7 +114,7 @@
       "consistency": 50,
       "min": 500,
       "payouts": 6,
-      "note": "5 qualifying days at the size minimum, 50% consistency, balance above the Safety Net (start + max loss + $100) plus the $500 minimum, 6 payouts per PA, 100% split. Caps shown are for the 1st payout; they rise with each payout (top caps $1,000/$3,000/$4,000/$5,000 by size). Activation fee: sources disagree, enter what you paid.",
+      "note": "5 qualifying days at the size minimum, 50% consistency, balance above the Safety Net (start + max loss + $100) plus the $500 minimum, 6 payouts per PA, 100% split. Funded daily loss limit is tiered and pauses trading for the session. Caps shown are for the 1st payout; they rise with each payout (top caps $1,000/$3,000/$4,000/$5,000 by size). Activation fee: sources disagree, enter what you paid.",
       "winMin": {
        "25000": 100,
        "50000": 250,
@@ -129,7 +133,8 @@
        "100000": 2000,
        "150000": 2500
       }
-     }
+     },
+     "note": "Evaluation daily loss limit $500/$1,000/$1,500/$2,000 by size. Funded accounts have a tiered daily loss limit that grows with profit."
     },
     {
      "id": "intraday",
@@ -176,7 +181,25 @@
       "consistency": 50,
       "min": 500,
       "payouts": 6,
-      "note": "5 qualifying days, 50% consistency, $500 minimum, 6 payouts per PA, balance above the Safety Net, 100% split. Check the minimum per qualifying day and the per-payout caps on Apex's site. Activation fee: sources disagree, enter what you paid."
+      "note": "5 qualifying days at the size minimum, 50% consistency, balance above the Safety Net (start + max loss + $100) plus the $500 minimum, 6 payouts per PA, 100% split. Caps shown are for the 1st payout; they rise with each payout (top caps $1,000/$3,000/$4,000/$5,000 by size). Funded accounts have a tiered daily loss limit that pauses trading for the session. Activation fee: sources disagree, enter what you paid.",
+      "winMin": {
+       "25000": 100,
+       "50000": 200,
+       "100000": 250,
+       "150000": 300
+      },
+      "buffer": {
+       "25000": 1100,
+       "50000": 2100,
+       "100000": 3100,
+       "150000": 4100
+      },
+      "max": {
+       "25000": 1000,
+       "50000": 1500,
+       "100000": 2000,
+       "150000": 2500
+      }
      }
     }
    ],
@@ -287,7 +310,7 @@
        "fundedDaily": 1750
       }
      ],
-     "note": "No daily loss limit in the evaluation; funded daily limit is a soft pause. Activation fee $139/$189/$259/$359 by size, enter it on the account. The 150K funded max loss is $3,500 (evaluation $4,000).",
+     "note": "No daily loss limit in the evaluation; funded daily limit is a soft pause. Activation fee $139/$189/$259/$359 by size, enter it on the account. The 150K funded max loss is $3,500 (evaluation $4,000). Evaluation must be passed within 30 days (from 13 Oct 2026). TopOne's homepage shows a '6% 4%' target banner while the help centre says 6%: check before buying.",
      "payout": {
       "tradeDays": 5,
       "winDays": 5,
@@ -298,7 +321,7 @@
        "150000": 350
       },
       "consistency": 40,
-      "note": "5 winning days at the size minimum, 40% consistency, buffer kept in the account (payout from buffer + $500), $500 minimum, capped per payout; from the 2nd payout a 50% progression rule applies. The homepage shows a 4% target, the help centre 6%: check before buying.",
+      "note": "5 winning days at the size minimum, 40% consistency, profit of $2,000/$2,500/$3,500/$5,000 needed before a payout (buffer + $500), $500 minimum, capped per payout; from the 2nd payout a 50% progression rule applies.",
       "buffer": {
        "25000": 1500,
        "50000": 2000,
@@ -383,7 +406,8 @@
       {
        "size": 25000,
        "maxLoss": 1000,
-       "daily": 625
+       "daily": 625,
+       "price": 419
       },
       {
        "size": 50000,
@@ -394,12 +418,14 @@
       {
        "size": 100000,
        "maxLoss": 4000,
-       "daily": 2500
+       "daily": 2500,
+       "price": 821
       },
       {
        "size": 150000,
        "maxLoss": 5250,
-       "daily": 3000
+       "daily": 3000,
+       "price": 939
       }
      ],
      "payout": {
@@ -410,7 +436,7 @@
        "100000": 2500,
        "150000": 3000
       },
-      "note": "Instant Sim Funded 2.0 (bought from 27 Jul 2026): payout at the profit target (6%, 5%, then 4%), 20% consistency, capped per payout, no buffer. Prices for sizes other than 50K: enter what you paid."
+      "note": "Instant Sim Funded 2.0 (bought from 27 Jul 2026): payout at the profit target (6%, 5%, then 4%), 20% consistency, capped per payout, no buffer. Prices are list prices; TopOne often discounts them."
      }
     },
     {
@@ -444,7 +470,7 @@
        "maxLoss": 4500
       }
      ],
-     "note": "Instant account with intraday trailing drawdown. Price varies; enter what you paid.",
+     "note": "Instant account with intraday trailing drawdown. Price varies; enter what you paid. Max loss: sources disagree (TopOne's help article says $1,000/$2,000/$4,000/$6,000; check your account). Likely closed to new traders.",
      "payout": {
       "tradeDays": 10,
       "winDays": 7,
@@ -813,7 +839,7 @@
        "price": 385
       }
      ],
-     "note": "Daily loss limit is soft: it locks you out until the next session.",
+     "note": "Daily loss limit is soft: it locks you out until the next session. Reviews say the limit is now optional at checkout (25K with one: $600); Lucid's help page still says 25K has none: check before buying.",
      "payout": {
       "consistency": 40,
       "note": "Profit above the buffer (max loss + $100), 40% consistency per cycle (35% for accounts bought before 28 Nov 2025), $500 minimum, and a minimum cycle profit of $250/$500/$750/$1,000 by size. Caps shown are for the 1st payout; from the 2nd they are $500 higher.",
@@ -877,9 +903,9 @@
      ],
      "payout": {
       "buffer": "maxLoss",
-      "note": "PRO: daily payouts of anything above the buffer (start + max drawdown), no cap, no funded consistency rule, 80% split (90% in PRO+)."
+      "note": "PRO: daily payouts of anything above the buffer (start + max drawdown), no cap, no funded consistency rule, 80% split. PRO+: no buffer, 90% split."
      },
-     "note": "Plans changed for Tests bought from 23 Nov 2026: 25K, 50K and 150K only (75K and 100K discontinued). Older accounts keep their rules."
+     "note": "Plans changed for Tests bought from 23 Nov 2026: 25K, 50K and 150K only (75K and 100K discontinued). Older accounts keep their rules. PRO daily profit cap $10,000 (not a withdrawal cap)."
     },
     {
      "id": "intraday",
@@ -915,10 +941,10 @@
        "price": 360
       }
      ],
-     "note": "Cheapest plan, launched 23 Nov 2026. No daily loss limit.",
+     "note": "Cheapest plan, launched 23 Nov 2026. No daily loss limit. PRO daily profit cap $10,000 (not a withdrawal cap).",
      "payout": {
       "buffer": "maxLoss",
-      "note": "PRO: daily payouts of anything above the buffer (start + max drawdown), no cap, no funded consistency rule, 80% split (90% in PRO+)."
+      "note": "PRO: daily payouts of anything above the buffer (start + max drawdown), no cap, no funded consistency rule, 80% split. PRO+: no buffer, 90% split."
      }
     },
     {
@@ -958,10 +984,10 @@
        "price": 499
       }
      ],
-     "note": "Launched 23 Nov 2026. Daily loss limit: a soft pause while above the starting balance, a breach below it. PRO daily profit cap $5,000. Check on TPT's site whether the daily limit stays in PRO+.",
+     "note": "Launched 23 Nov 2026. Daily loss limit: a soft pause while above the starting balance, a breach below it; it stays in PRO and PRO+. PRO daily profit cap $5,000.",
      "payout": {
       "buffer": "maxLoss",
-      "note": "PRO: daily payouts of anything above the buffer (start + max drawdown), no cap, no funded consistency rule, 80% split (90% in PRO+)."
+      "note": "PRO: daily payouts of anything above the buffer (start + max drawdown), no cap, no funded consistency rule, 80% split. PRO+: no buffer, 90% split."
      }
     }
    ],
@@ -1090,7 +1116,7 @@
       }
      ],
      "priceCurrency": "EUR",
-     "note": "Best Day Rule: best day at most 50% of total closed profit (losing days count, for orders from 12 Oct 2026). Going over is not a breach. No fee refund.",
+     "note": "Consistency rule (formerly Best Day Rule): best day at most 50% of total closed profit, losing days count (orders from 12 Oct 2026; older orders use profitable days only). Going over is not a breach. No fee refund.",
      "payout": {
       "calDays": 14,
       "note": "First reward 14 days after your first funded trade, then on demand."
@@ -1164,7 +1190,7 @@
      ],
      "payout": {
       "calDays": 14,
-      "note": "Bi-weekly cycle at 80% (weekly 60%). Newer reviews say on-demand is now 100% with 35% consistency and monthly is only for older accounts; older reviews say monthly 100% and on-demand 90%. Check the cycles on FundingPips' site."
+      "note": "Bi-weekly cycle at 80% (weekly 60%). Reviews from Dec 2026 agree on-demand is 100% with a 35% consistency score and 7 profitable days of 0.5%+, and monthly is only for older accounts; not yet confirmed on FundingPips' own site."
      }
     }
    ],
