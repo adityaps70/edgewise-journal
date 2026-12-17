@@ -679,7 +679,8 @@
        "25000": 1100
       },
       "note": "Daily payouts once the buffer is cleared, $500 minimum, no consistency rule."
-     }
+     },
+     "note": "Reviews show list prices 25K $145 and 150K $463: check before buying."
     },
     {
      "id": "pro",
@@ -724,7 +725,8 @@
        "150000": 4600
       },
       "note": "Every 14 days, $1,000 minimum, buffer before the first payout."
-     }
+     },
+     "note": "Reviews show the 50K list price at $265: check before buying."
     }
    ],
    "mono": "MF"
@@ -1116,7 +1118,7 @@
       }
      ],
      "priceCurrency": "EUR",
-     "note": "Consistency rule (formerly Best Day Rule): best day at most 50% of total closed profit, losing days count (orders from 12 Oct 2026; older orders use profitable days only). Going over is not a breach. No fee refund.",
+     "note": "Consistency rule (formerly Best Day Rule): best day at most 50% of total closed profit, losing days count (orders from 12 Oct 2026; older orders use profitable days only). Going over is not a breach. No fee refund. Prices may have risen (Dec 2026 reviews show €79/€199/€319/€499/€999): check before buying.",
      "payout": {
       "calDays": 14,
       "note": "First reward 14 days after your first funded trade, then on demand."
@@ -1190,8 +1192,9 @@
      ],
      "payout": {
       "calDays": 14,
-      "note": "Bi-weekly cycle at 80% (weekly 60%). Reviews from Dec 2026 agree on-demand is 100% with a 35% consistency score and 7 profitable days of 0.5%+, and monthly is only for older accounts; not yet confirmed on FundingPips' own site."
-     }
+      "note": "Bi-weekly cycle at 80% (weekly 60%; on demand 100% with a 35% consistency score and 7 profitable days of 0.5%+). Minimum reward 1% of account size. Monthly 100% is for older accounts only. Prices may have risen (Dec 2026 reviews show $39/$72/$195/$349/$652): check before buying."
+     },
+     "note": "Daily loss 5% by default; a 3% option removes the minimum trading days."
     }
    ],
    "mono": "FP"

@@ -2,10 +2,10 @@
 import {
   S, P, $, $$, esc, uid, num, sum, today, fmtDate, money, icon, save, accountMetrics, accName, isLive,
   passStatus, payoutStatus, isChallenge, isFundedAcc, copiersOf, daysBetween, accCost,
-} from './core.js?v=312f08a4';
-import { modal, helpers, payoutModal, accountModal } from './views.js?v=312f08a4';
-import { toast } from './motion.js?v=312f08a4';
-import { firmById, accountFromPlan } from './firms.js?v=312f08a4';
+} from './core.js?v=20f52c67';
+import { modal, helpers, payoutModal, accountModal } from './views.js?v=20f52c67';
+import { toast } from './motion.js?v=20f52c67';
+import { firmById, accountFromPlan } from './firms.js?v=20f52c67';
 
 const H = () => helpers.hooks();
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');

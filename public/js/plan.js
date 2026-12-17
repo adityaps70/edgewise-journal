@@ -1,7 +1,7 @@
 // Free vs Pro: the upgrade screen, the usage meter, and the admin panel.
-import { S, $, $$, esc, icon, API, isPro, tradesLeft, aiLeft } from './core.js?v=312f08a4';
-import { modal, confirmBox, helpers } from './views.js?v=312f08a4';
-import { toast } from './motion.js?v=312f08a4';
+import { S, $, $$, esc, icon, API, isPro, tradesLeft, aiLeft } from './core.js?v=20f52c67';
+import { modal, confirmBox, helpers } from './views.js?v=20f52c67';
+import { toast } from './motion.js?v=20f52c67';
 
 const SUPPORT = 'support@thesmarttrade.in';
 const price = () => S.sub?.price || '999';
